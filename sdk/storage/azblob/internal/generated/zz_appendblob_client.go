@@ -7,30 +7,27 @@ package generated
 import (
 	"context"
 	"encoding/base64"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 )
-
-const defaultAppendBlobClientVersion string = "2026-04-06"
 
 // AppendBlobClient contains the methods for the AppendBlob group.
 // Don't use this type directly, use a constructor function instead.
 //
-// Generated from API version 2026-04-06
+// Generated from API version 2026-06-06
 type AppendBlobClient struct {
 	internal *azcore.Client
 	url      string
 }
 
-// AppendBlock - The Append Block operation commits a new block of data to the end of an append blob.
+// AppendBlock - Uploads a new block of data to the end of an append blob.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - body - The body of the request.
 //   - contentLength - The length of the request.
@@ -117,7 +114,7 @@ func (client *AppendBlobClient) appendBlockCreateRequest(ctx context.Context, bo
 	if options != nil && options.StructuredContentLength != nil {
 		req.Raw().Header["x-ms-structured-content-length"] = []string{strconv.FormatInt(*options.StructuredContentLength, 10)}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultAppendBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/octet-stream"}
 	if err := req.SetBody(body, "application/octet-stream"); err != nil {
 		return nil, err
@@ -198,10 +195,9 @@ func (client *AppendBlobClient) appendBlockHandleResponse(resp *http.Response) (
 	return result, nil
 }
 
-// AppendBlockFromURL - The Append Block From URL operation creates a new block to be committed as part of an append blob
-// where the contents are read from a URL.
+// AppendBlockFromURL - Uploads a new block of data from the specified URL to the end of an append blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - sourceURL - Specify a URL to the copy source.
+//   - sourceURL - Specifies the URL of the source.
 //   - contentLength - The length of the request.
 //   - options - AppendBlobClientAppendBlockFromURLOptions contains the optional parameters for the AppendBlobClient.AppendBlockFromURL
 //     method.
@@ -315,7 +311,7 @@ func (client *AppendBlobClient) appendBlockFromURLCreateRequest(ctx context.Cont
 	if options != nil && options.SourceRange != nil {
 		req.Raw().Header["x-ms-source-range"] = []string{*options.SourceRange}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultAppendBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -389,7 +385,7 @@ func (client *AppendBlobClient) appendBlockFromURLHandleResponse(resp *http.Resp
 	return result, nil
 }
 
-// Create - The Create operation creates a new append blob.
+// Create - Creates a new append blob.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - AppendBlobClientCreateOptions contains the optional parameters for the AppendBlobClient.Create method.
 func (client *AppendBlobClient) Create(ctx context.Context, options *AppendBlobClientCreateOptions) (AppendBlobClientCreateResponse, error) {
@@ -493,7 +489,7 @@ func (client *AppendBlobClient) createCreateRequest(ctx context.Context, options
 	if options != nil && options.BlobTagsString != nil {
 		req.Raw().Header["x-ms-tags"] = []string{*options.BlobTagsString}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultAppendBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -552,8 +548,7 @@ func (client *AppendBlobClient) createHandleResponse(resp *http.Response) (Appen
 	return result, nil
 }
 
-// Seal - The Seal operation seals the Append Blob to make it read-only. Seal is supported only on version 2019-12-12 version
-// or later.
+// Seal - Seals the append blob to make it read-only.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - AppendBlobClientSealOptions contains the optional parameters for the AppendBlobClient.Seal method.
 func (client *AppendBlobClient) Seal(ctx context.Context, options *AppendBlobClientSealOptions) (AppendBlobClientSealResponse, error) {
@@ -607,7 +602,7 @@ func (client *AppendBlobClient) sealCreateRequest(ctx context.Context, options *
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultAppendBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 

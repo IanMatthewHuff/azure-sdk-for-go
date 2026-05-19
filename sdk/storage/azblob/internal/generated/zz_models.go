@@ -5,9 +5,8 @@
 package generated
 
 import (
-	"time"
-
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"time"
 )
 
 // AccessPolicy - Represents an access policy.
@@ -15,7 +14,7 @@ type AccessPolicy struct {
 	// The date-time the policy expires.
 	Expiry *time.Time `xml:"Expiry"`
 
-	// The permissions for acl the policy.
+	// The permissions for the policy.
 	Permission *string `xml:"Permission"`
 
 	// The date-time the policy is active.
@@ -24,7 +23,7 @@ type AccessPolicy struct {
 
 // ArrowConfiguration - Represents the Apache Arrow configuration.
 type ArrowConfiguration struct {
-	// REQUIRED; The Apache Arrow schema
+	// REQUIRED; The Apache Arrow schema.
 	Schema []*ArrowField `xml:"Schema>Field"`
 }
 
@@ -51,14 +50,14 @@ type BlobFlatListSegment struct {
 
 // BlobHierarchyListSegment - Represents an array of blobs.
 type BlobHierarchyListSegment struct {
-	// REQUIRED; The blob items
+	// REQUIRED; The blob items.
 	BlobItems []*BlobItem `xml:"Blob"`
 
 	// The blob prefixes.
 	BlobPrefixes []*BlobPrefix `xml:"BlobPrefix"`
 }
 
-// BlobItem - An Azure Storage Blob
+// BlobItem - Represents a blob.
 type BlobItem struct {
 	// REQUIRED; Whether the blob is deleted.
 	Deleted *bool `xml:"Deleted"`
@@ -87,7 +86,7 @@ type BlobItem struct {
 	// The object replication metadata of the blob.
 	OrMetadata map[string]*string `xml:"OrMetadata"`
 
-	// The version id of the blob.
+	// The version ID of the blob.
 	VersionID *string `xml:"VersionId"`
 }
 
@@ -224,11 +223,14 @@ type BlobProperties struct {
 	// Whether the blob is encrypted on the server.
 	ServerEncrypted *bool `xml:"ServerEncrypted"`
 
+	// The smart access tier of the blob.
+	SmartAccessTier *AccessTier `xml:"SmartAccessTier"`
+
 	// The number of tags for the blob.
 	TagCount *int32 `xml:"TagCount"`
 }
 
-// BlobTag - The blob tags.
+// BlobTag - A key-value pair associated with a blob.
 type BlobTag struct {
 	// REQUIRED; The key of the tag.
 	Key *string `xml:"Key"`
@@ -237,13 +239,13 @@ type BlobTag struct {
 	Value *string `xml:"Value"`
 }
 
-// BlobTags - Represents blob tags.
+// BlobTags - A list of blob tags.
 type BlobTags struct {
-	// REQUIRED; Represents the blob tags.
+	// REQUIRED; A list of blob tags.
 	BlobTagSet []*BlobTag `xml:"TagSet>Tag"`
 }
 
-// Block - Represents a single block in a block blob. It describes the block's ID and size.
+// Block - Represents a single block in a block blob.
 type Block struct {
 	// REQUIRED; The base64 encoded block ID.
 	Name *string `xml:"Name"`
@@ -261,22 +263,19 @@ type BlockList struct {
 	UncommittedBlocks []*Block `xml:"UncommittedBlocks>Block"`
 }
 
-// BlockLookupList - The Block lookup list.
+// BlockLookupList - The block lookup list.
 type BlockLookupList struct {
-	// The committed blocks
+	// The committed blocks.
 	Committed []*string `xml:"Committed"`
 
-	// The latest blocks
+	// The latest blocks.
 	Latest []*string `xml:"Latest"`
 
-	// The uncommitted blocks
+	// The uncommitted blocks.
 	Uncommitted []*string `xml:"Uncommitted"`
 }
 
-// CORSRule - CORS is an HTTP feature that enables a web application running under one domain to access resources in another
-// domain. Web browsers implement a security restriction known as same-origin policy that prevents a web page from calling
-// APIs in a different domain; CORS provides a secure way to allow one domain (the origin domain) to call APIs in another
-// domain
+// CORSRule - A Cross-Origin Resource Sharing (CORS) rule.
 type CORSRule struct {
 	// REQUIRED; The allowed headers.
 	AllowedHeaders *string `xml:"AllowedHeaders"`
@@ -294,7 +293,7 @@ type CORSRule struct {
 	MaxAgeInSeconds *int32 `xml:"MaxAgeInSeconds"`
 }
 
-// ClearRange - The clear range.
+// ClearRange - A clear range.
 type ClearRange struct {
 	// REQUIRED; The end of the byte range.
 	End *int64 `xml:"End"`
@@ -303,7 +302,7 @@ type ClearRange struct {
 	Start *int64 `xml:"Start"`
 }
 
-// ContainerItem - An Azure Storage container.
+// ContainerItem - Represents a container.
 type ContainerItem struct {
 	// REQUIRED; The name of the container.
 	Name *string `xml:"Name"`
@@ -311,7 +310,7 @@ type ContainerItem struct {
 	// REQUIRED; The properties of the container.
 	Properties *ContainerProperties `xml:"Properties"`
 
-	// Whether the container is deleted.
+	// Whether the container is soft-deleted.
 	Deleted *bool `xml:"Deleted"`
 
 	// The metadata of the container.
@@ -326,19 +325,19 @@ type ContainerProperties struct {
 	// REQUIRED; The ETag of the container.
 	ETag *azcore.ETag `xml:"Etag"`
 
-	// REQUIRED; The date-time the container was last modified in RFC1123 format.
+	// REQUIRED; The date-time that the container was last modified.
 	LastModified *time.Time `xml:"Last-Modified"`
 
 	// The default encryption scope of the container.
 	DefaultEncryptionScope *string `xml:"DefaultEncryptionScope"`
 
-	// The deleted time of the container.
+	// The date-time the container was deleted.
 	DeletedTime *time.Time `xml:"DeletedTime"`
 
-	// Whether it has an immutability policy.
+	// Whether the container has an immutability policy.
 	HasImmutabilityPolicy *bool `xml:"HasImmutabilityPolicy"`
 
-	// The has legal hold status of the container.
+	// Whether the container has a legal hold.
 	HasLegalHold *bool `xml:"HasLegalHold"`
 
 	// Whether immutable storage with versioning is enabled.
@@ -381,46 +380,47 @@ type DelimitedTextConfiguration struct {
 	RecordSeparator *string `xml:"RecordSeparator"`
 }
 
-// FilterBlobItem - The filter blob item.
+// FilterBlobItem - The filtered blob item.
 type FilterBlobItem struct {
-	// REQUIRED; The properties of the blob.
+	// REQUIRED; The name of the container.
 	ContainerName *string `xml:"ContainerName"`
 
 	// REQUIRED; The name of the blob.
 	Name *string `xml:"Name"`
 
-	// Whether it is the current version of the blob
+	// Whether it is the current version of the blob.
 	IsCurrentVersion *bool `xml:"IsCurrentVersion"`
 
-	// The metadata of the blob.
+	// The tags of the blob.
 	Tags *BlobTags `xml:"Tags"`
 
 	// The version ID of the blob.
 	VersionID *string `xml:"VersionId"`
 }
 
-// FilterBlobSegment - The result of a Filter Blobs API call
+// FilterBlobSegment - The result of the Find Blobs by Tags API.
 type FilterBlobSegment struct {
-	// REQUIRED; The blob segment.
+	// REQUIRED; The list of filtered blobs.
 	Blobs []*FilterBlobItem `xml:"Blobs>Blob"`
 
 	// REQUIRED; The service endpoint.
 	ServiceEndpoint *string `xml:"ServiceEndpoint,attr"`
 
-	// REQUIRED; The filter for the blobs.
+	// REQUIRED; The filter expression for the blobs.
 	Where *string `xml:"Where"`
 
-	// The next marker of the blobs.
+	// An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value
+	// in the next request to continue the listing operation.
 	NextMarker *string `xml:"NextMarker"`
 }
 
-// GeoReplication - Geo-Replication information for the Secondary Storage Service
+// GeoReplication - Geo-replication information for the secondary storage service.
 type GeoReplication struct {
-	// REQUIRED; A GMT date/time value, to the second. All primary writes preceding this value are guaranteed to be available
+	// REQUIRED; A date-time value that indicates where all primary writes preceding this value are guaranteed to be available
 	// for read operations at the secondary. Primary writes after this point in time may or may not be available for reads.
 	LastSyncTime *time.Time `xml:"LastSyncTime"`
 
-	// REQUIRED; The status of the secondary location
+	// REQUIRED; The status of the secondary location.
 	Status *BlobGeoReplicationStatus `xml:"Status"`
 }
 
@@ -430,7 +430,7 @@ type JSONTextConfiguration struct {
 	RecordSeparator *string `xml:"RecordSeparator"`
 }
 
-// KeyInfo - Key information
+// KeyInfo - Key information.
 type KeyInfo struct {
 	// REQUIRED; The date-time the key expires.
 	Expiry *string `xml:"Expiry"`
@@ -438,40 +438,41 @@ type KeyInfo struct {
 	// REQUIRED; The date-time the key is active.
 	Start *string `xml:"Start"`
 
-	// The delegated user tenant id in Azure AD.
+	// The delegated user tenant ID in Entra ID.
 	DelegatedUserTenantID *string `xml:"DelegatedUserTid"`
 }
 
-// ListBlobsFlatSegmentResponse - An enumeration of blobs.
+// ListBlobsFlatSegmentResponse - The result of the List Blobs API.
 type ListBlobsFlatSegmentResponse struct {
 	// REQUIRED; The container name.
 	ContainerName *string `xml:"ContainerName,attr"`
 
-	// REQUIRED; The blob segment.
+	// REQUIRED; The list of blobs.
 	Segment *BlobFlatListSegment `xml:"Blobs"`
 
 	// REQUIRED; The service endpoint.
 	ServiceEndpoint *string `xml:"ServiceEndpoint,attr"`
 
-	// The marker of the blobs.
+	// An opaque string value that identifies the portion of the result set returned with this operation.
 	Marker *string `xml:"Marker"`
 
-	// The max results of the blobs.
+	// The maximum number of blobs to be returned with this operation.
 	MaxResults *int32 `xml:"MaxResults"`
 
-	// The next marker of the blobs.
+	// An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value
+	// in the next request to continue the listing operation.
 	NextMarker *string `xml:"NextMarker"`
 
-	// The prefix of the blobs.
+	// The prefix of the list operation.
 	Prefix *string `xml:"Prefix"`
 }
 
-// ListBlobsHierarchySegmentResponse - An enumeration of blobs
+// ListBlobsHierarchySegmentResponse - The result of the List Blobs Hierarchical API.
 type ListBlobsHierarchySegmentResponse struct {
 	// REQUIRED; The container name.
 	ContainerName *string `xml:"ContainerName,attr"`
 
-	// REQUIRED; The blob segment.
+	// REQUIRED; The list of hierarchical blobs.
 	Segment *BlobHierarchyListSegment `xml:"Blobs"`
 
 	// REQUIRED; The service endpoint.
@@ -480,41 +481,43 @@ type ListBlobsHierarchySegmentResponse struct {
 	// The delimiter of the blobs.
 	Delimiter *string `xml:"Delimiter"`
 
-	// The marker of the blobs.
+	// An opaque string value that identifies the portion of the result set returned with this operation.
 	Marker *string `xml:"Marker"`
 
-	// The max results of the blobs.
+	// The maximum number of blobs to be returned with this operation.
 	MaxResults *int32 `xml:"MaxResults"`
 
-	// The next marker of the blobs.
+	// An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value
+	// in the next request to continue the listing operation.
 	NextMarker *string `xml:"NextMarker"`
 
 	// The prefix of the blobs.
 	Prefix *string `xml:"Prefix"`
 }
 
-// ListContainersSegmentResponse - The list container segment response
+// ListContainersSegmentResponse - The result of the List Containers API.
 type ListContainersSegmentResponse struct {
-	// REQUIRED; The container segment.
+	// REQUIRED; The list of containers.
 	ContainerItems []*ContainerItem `xml:"Containers>Container"`
 
 	// REQUIRED; The service endpoint.
 	ServiceEndpoint *string `xml:"ServiceEndpoint,attr"`
 
-	// The marker of the containers.
+	// An opaque string value that identifies the portion of the result set returned with this operation.
 	Marker *string `xml:"Marker"`
 
-	// The max results of the containers.
+	// The maximum number of containers to be returned with this operation.
 	MaxResults *int32 `xml:"MaxResults"`
 
-	// The next marker of the containers.
+	// An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value
+	// in the next request to continue the listing operation.
 	NextMarker *string `xml:"NextMarker"`
 
 	// The prefix of the containers.
 	Prefix *string `xml:"Prefix"`
 }
 
-// Logging - Azure Analytics Logging settings.
+// Logging - Azure Analytics logging settings.
 type Logging struct {
 	// REQUIRED; Whether delete operation is logged.
 	Delete *bool `xml:"Delete"`
@@ -534,7 +537,7 @@ type Logging struct {
 
 // Metrics - The metrics properties.
 type Metrics struct {
-	// REQUIRED; Whether it is enabled.
+	// REQUIRED; Whether the metrics are enabled.
 	Enabled *bool `xml:"Enabled"`
 
 	// Whether to include API in the metrics.
@@ -547,19 +550,20 @@ type Metrics struct {
 	Version *string `xml:"Version"`
 }
 
-// PageList - Represents a page list.
+// PageList - The result of the Get Pages API.
 type PageList struct {
 	// The clear ranges.
 	ClearRange []*ClearRange `xml:"ClearRange"`
 
-	// The next marker.
+	// An opaque string value that identifies the portion of the result set to be returned with the next operation. Use this value
+	// in the next request to continue the listing operation.
 	NextMarker *string `xml:"NextMarker"`
 
 	// The page ranges.
 	PageRange []*PageRange `xml:"PageRange"`
 }
 
-// PageRange - The page range.
+// PageRange - A page range.
 type PageRange struct {
 	// REQUIRED; The end of the byte range.
 	End *int64 `xml:"End"`
@@ -593,7 +597,7 @@ type QueryFormat struct {
 
 // QueryRequest - Groups the set of query request settings.
 type QueryRequest struct {
-	// REQUIRED; The query expression in SQL. The maximum size of the query expression is 256KiB.
+	// REQUIRED; The query expression. The maximum size of the query expression is 256KiB.
 	Expression *string `xml:"Expression"`
 
 	// REQUIRED; Required. The type of the provided query expression.
@@ -614,7 +618,7 @@ type QuerySerialization struct {
 
 // RetentionPolicy - The retention policy.
 type RetentionPolicy struct {
-	// REQUIRED; Whether to enable the retention policy.
+	// REQUIRED; Whether the policy is enabled.
 	Enabled *bool `xml:"Enabled"`
 
 	// Whether to allow permanent delete.
@@ -624,7 +628,7 @@ type RetentionPolicy struct {
 	Days *int32 `xml:"Days"`
 }
 
-// SignedIdentifier - The signed identifier.
+// SignedIdentifier - A signed identifier.
 type SignedIdentifier struct {
 	// REQUIRED; The unique ID for the signed identifier.
 	ID *string `xml:"Id"`
@@ -633,12 +637,12 @@ type SignedIdentifier struct {
 	AccessPolicy *AccessPolicy `xml:"AccessPolicy"`
 }
 
-// StaticWebsite - The properties that enable an account to host a static website
+// StaticWebsite - The properties that enable an account to host a static website.
 type StaticWebsite struct {
-	// REQUIRED; Indicates whether this account is hosting a static website
+	// REQUIRED; Indicates whether this account is hosting a static website.
 	Enabled *bool `xml:"Enabled"`
 
-	// Absolute path of the default index page
+	// Absolute path of the default index page.
 	DefaultIndexDocumentPath *string `xml:"DefaultIndexDocumentPath"`
 
 	// The error document.
@@ -648,7 +652,7 @@ type StaticWebsite struct {
 	IndexDocument *string `xml:"IndexDocument"`
 }
 
-// StorageServiceProperties - The service properties.
+// StorageServiceProperties - The blob service properties.
 type StorageServiceProperties struct {
 	// The CORS properties.
 	CORS []*CORSRule `xml:"Cors>CorsRule"`
@@ -674,7 +678,7 @@ type StorageServiceProperties struct {
 
 // StorageServiceStats - Stats for the storage service.
 type StorageServiceStats struct {
-	// The geo replication stats.
+	// The geo-replication stats.
 	GeoReplication *GeoReplication `xml:"GeoReplication"`
 }
 
@@ -683,7 +687,7 @@ type UserDelegationKey struct {
 	// REQUIRED; The date-time the key expires.
 	SignedExpiry *time.Time `xml:"SignedExpiry"`
 
-	// REQUIRED; The Azure Active Directory object ID in GUID format.
+	// REQUIRED; The Entra ID object ID in GUID format.
 	SignedOID *string `xml:"SignedOid"`
 
 	// REQUIRED; Abbreviation of the Azure Storage service that accepts the key.
@@ -692,15 +696,15 @@ type UserDelegationKey struct {
 	// REQUIRED; The date-time the key is active.
 	SignedStart *time.Time `xml:"SignedStart"`
 
-	// REQUIRED; The Azure Active Directory tenant ID in GUID format.
+	// REQUIRED; The Entra ID tenant ID in GUID format.
 	SignedTID *string `xml:"SignedTid"`
 
 	// REQUIRED; The service version that created the key.
 	SignedVersion *string `xml:"SignedVersion"`
 
-	// REQUIRED; The key as a base64 string.
+	// REQUIRED; The base64 encoded key value.
 	Value *string `xml:"Value"`
 
-	// The delegated user tenant id in Azure AD. Return if DelegatedUserTid is specified.
+	// The delegated user tenant ID in Entra ID. Returned if DelegatedUserTid is specified.
 	SignedDelegatedUserTenantID *string `xml:"SignedDelegatedUserTid"`
 }

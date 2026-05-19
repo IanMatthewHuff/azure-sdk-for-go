@@ -7,32 +7,28 @@ package generated
 import (
 	"context"
 	"fmt"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 )
-
-const defaultServiceClientVersion string = "2026-04-06"
 
 // ServiceClient contains the methods for the Service group.
 // Don't use this type directly, use a constructor function instead.
 //
-// Generated from API version 2026-04-06
+// Generated from API version 2026-06-06
 type ServiceClient struct {
 	internal *azcore.Client
 	url      string
 }
 
-// FilterBlobs - The Filter Blobs operation enables callers to list blobs across all containers whose tags match a given search
-// expression.
+// FilterBlobs - Lists blobs across all containers whose tags match a given search expression.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - filterExpression - Filters the results to return only to return only blobs whose tags match the specified expression.
+//   - filterExpression - Filters the results to return only blobs whose tags match the specified expression.
 //   - options - ServiceClientFilterBlobsOptions contains the optional parameters for the ServiceClient.FilterBlobs method.
 func (client *ServiceClient) FilterBlobs(ctx context.Context, filterExpression string, options *ServiceClientFilterBlobsOptions) (ServiceClientFilterBlobsResponse, error) {
 	var err error
@@ -78,7 +74,7 @@ func (client *ServiceClient) filterBlobsCreateRequest(ctx context.Context, filte
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -87,9 +83,6 @@ func (client *ServiceClient) filterBlobsHandleResponse(resp *http.Response) (Ser
 	result := ServiceClientFilterBlobsResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -110,7 +103,7 @@ func (client *ServiceClient) filterBlobsHandleResponse(resp *http.Response) (Ser
 	return result, nil
 }
 
-// GetAccountInfo - Returns the sku name and account kind.
+// GetAccountInfo - Returns information about the storage account.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ServiceClientGetAccountInfoOptions contains the optional parameters for the ServiceClient.GetAccountInfo method.
 func (client *ServiceClient) GetAccountInfo(ctx context.Context, options *ServiceClientGetAccountInfoOptions) (ServiceClientGetAccountInfoResponse, error) {
@@ -146,7 +139,7 @@ func (client *ServiceClient) getAccountInfoCreateRequest(ctx context.Context, op
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -223,7 +216,7 @@ func (client *ServiceClient) getPropertiesCreateRequest(ctx context.Context, opt
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -232,9 +225,6 @@ func (client *ServiceClient) getPropertiesHandleResponse(resp *http.Response) (S
 	result := ServiceClientGetPropertiesResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -293,7 +283,7 @@ func (client *ServiceClient) getStatisticsCreateRequest(ctx context.Context, opt
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -302,9 +292,6 @@ func (client *ServiceClient) getStatisticsHandleResponse(resp *http.Response) (S
 	result := ServiceClientGetStatisticsResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -328,7 +315,7 @@ func (client *ServiceClient) getStatisticsHandleResponse(resp *http.Response) (S
 // GetUserDelegationKey - Retrieves a user delegation key for the Blob service. This is only a valid operation when using
 // bearer token authentication.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - keyInfo - Key information provided in the request
+//   - keyInfo - Key information provided in the request.
 //   - options - ServiceClientGetUserDelegationKeyOptions contains the optional parameters for the ServiceClient.GetUserDelegationKey
 //     method.
 func (client *ServiceClient) GetUserDelegationKey(ctx context.Context, keyInfo KeyInfo, options *ServiceClientGetUserDelegationKeyOptions) (ServiceClientGetUserDelegationKeyResponse, error) {
@@ -365,7 +352,7 @@ func (client *ServiceClient) getUserDelegationKeyCreateRequest(ctx context.Conte
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/xml"}
 	if err := runtime.MarshalAsXML(req, keyInfo); err != nil {
 		return nil, err
@@ -378,9 +365,6 @@ func (client *ServiceClient) getUserDelegationKeyHandleResponse(resp *http.Respo
 	result := ServiceClientGetUserDelegationKeyResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -401,37 +385,26 @@ func (client *ServiceClient) getUserDelegationKeyHandleResponse(resp *http.Respo
 	return result, nil
 }
 
-// NewListContainersSegmentPager - The List Containers Segment operation returns a list of the containers under the specified
-// account
-//   - options - ServiceClientListContainersSegmentOptions contains the optional parameters for the ServiceClient.NewListContainersSegmentPager
+// ListContainersSegment - Returns a list of the containers in the specified account.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - ServiceClientListContainersSegmentOptions contains the optional parameters for the ServiceClient.ListContainersSegment
 //     method.
-func (client *ServiceClient) NewListContainersSegmentPager(options *ServiceClientListContainersSegmentOptions) *runtime.Pager[ServiceClientListContainersSegmentResponse] {
-	return runtime.NewPager(runtime.PagingHandler[ServiceClientListContainersSegmentResponse]{
-		More: func(page ServiceClientListContainersSegmentResponse) bool {
-			return page.NextMarker != nil && len(*page.NextMarker) > 0
-		},
-		Fetcher: func(ctx context.Context, page *ServiceClientListContainersSegmentResponse) (ServiceClientListContainersSegmentResponse, error) {
-			nextOpts := ServiceClientListContainersSegmentOptions{}
-			if options != nil {
-				nextOpts = *options
-			}
-			if page != nil {
-				nextOpts.Marker = page.NextMarker
-			}
-			req, err := client.listContainersSegmentCreateRequest(ctx, &nextOpts)
-			if err != nil {
-				return ServiceClientListContainersSegmentResponse{}, err
-			}
-			resp, err := client.internal.Pipeline().Do(req)
-			if err != nil {
-				return ServiceClientListContainersSegmentResponse{}, err
-			}
-			if !runtime.HasStatusCode(resp, http.StatusOK) {
-				return ServiceClientListContainersSegmentResponse{}, runtime.NewResponseError(resp)
-			}
-			return client.listContainersSegmentHandleResponse(resp)
-		},
-	})
+func (client *ServiceClient) ListContainersSegment(ctx context.Context, options *ServiceClientListContainersSegmentOptions) (ServiceClientListContainersSegmentResponse, error) {
+	var err error
+	req, err := client.listContainersSegmentCreateRequest(ctx, options)
+	if err != nil {
+		return ServiceClientListContainersSegmentResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return ServiceClientListContainersSegmentResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusOK) {
+		err = runtime.NewResponseError(httpResp)
+		return ServiceClientListContainersSegmentResponse{}, err
+	}
+	resp, err := client.listContainersSegmentHandleResponse(httpResp)
+	return resp, err
 }
 
 // listContainersSegmentCreateRequest creates the ListContainersSegment request.
@@ -462,7 +435,7 @@ func (client *ServiceClient) listContainersSegmentCreateRequest(ctx context.Cont
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -471,9 +444,6 @@ func (client *ServiceClient) listContainersSegmentHandleResponse(resp *http.Resp
 	result := ServiceClientListContainersSegmentResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -495,7 +465,7 @@ func (client *ServiceClient) listContainersSegmentHandleResponse(resp *http.Resp
 }
 
 // SetProperties - Sets properties for a storage account's Blob service endpoint, including properties for Storage Analytics
-// and CORS (Cross-Origin Resource Sharing) rules
+// and CORS (Cross-Origin Resource Sharing) rules.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - storageServiceProperties - The storage service properties to set.
 //   - options - ServiceClientSetPropertiesOptions contains the optional parameters for the ServiceClient.SetProperties method.
@@ -532,7 +502,7 @@ func (client *ServiceClient) setPropertiesCreateRequest(ctx context.Context, sto
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/xml"}
 	if err := runtime.MarshalAsXML(req, storageServiceProperties); err != nil {
 		return nil, err
@@ -562,10 +532,10 @@ func (client *ServiceClient) setPropertiesHandleResponse(resp *http.Response) (S
 	return result, nil
 }
 
-// SubmitBatch - The Batch operation allows multiple API calls to be embedded into a single HTTP request.
+// SubmitBatch - Allows multiple API calls to be embedded into a single HTTP request.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - multipartContentType - Required. The value of this header must be multipart/mixed with a batch boundary. Example header
-//     value: multipart/mixed; boundary=batch_<GUID>
+//   - multipartContentType - The value of this header must be multipart/mixed with a batch boundary. Example header value: multipart/mixed;
+//     boundary=batch_<GUID>
 //   - contentLength - The length of the request.
 //   - body - The body of the request.
 //   - options - ServiceClientSubmitBatchOptions contains the optional parameters for the ServiceClient.SubmitBatch method.
@@ -605,7 +575,7 @@ func (client *ServiceClient) submitBatchCreateRequest(ctx context.Context, multi
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultServiceClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	if err := req.SetBody(body, multipartContentType); err != nil {
 		return nil, err
 	}

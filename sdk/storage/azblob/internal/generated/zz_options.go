@@ -12,148 +12,132 @@ import (
 // AppendBlobClientAppendBlockFromURLOptions contains the optional parameters for the AppendBlobClient.AppendBlockFromURL
 // method.
 type AppendBlobClientAppendBlockFromURLOptions struct {
-	// Optional conditional header, used only for the Append Block operation. A number indicating the byte offset to compare.
-	// Append Block will succeed only if the append position is equal to this number. If it is not, the request will fail with
-	// the AppendPositionConditionNotMet error (HTTP status code 412 - Precondition Failed).
+	// A byte offset where the operation will only succeed if the append position is equal. If not, the request will fail with
+	// AppendPositionConditionNotMet.
 	AppendPosition *int64
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.
+	// Only the Bearer authorization scheme is supported, and the value must be a valid OAuth access token for the copy source.
 	CopySourceAuthorization *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// Valid value is backup
+	// Specifies the file request token intent.
 	FileRequestIntent *FileShareTokenIntent
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Optional conditional header. The max length in bytes permitted for the append blob. If the Append Block operation would
-	// cause the blob to exceed that limit or if the blob size is already greater than the value specified in this header, the
-	// request will fail with MaxBlobSizeConditionNotMet error (HTTP status code 412 - Precondition Failed).
+	// The max length of the blob. If the operation would cause the blob to exceed that limit or if the blob size is already greater
+	// than the value specified, the request will fail with MaxBlobSizeConditionNotMet.
 	MaxSize *int64
 
-	// Specify the crc64 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the CRC64 calculated for the range of bytes that must be read from the source.
 	SourceContentCRC64 []byte
 
-	// Specify the md5 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the MD5 hash calculated for the range of bytes that must be read from the copy source.
 	SourceContentMD5 []byte
 
-	// The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided
-	// if the x-ms-source-encryption-key is provided.
+	// The algorithm used to produce the source encryption key hash. Must be provided if the source encryption key is provided.
 	SourceEncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Specifies the source encryption key to use to encrypt the source data provided in the request.
+	// Specifies the encryption key to use to decrypt the source data provided in the request.
 	SourceEncryptionKey *string
 
-	// The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided.
+	// The SHA-256 hash of the provided source encryption key. Must be provided if the source encryption key is provided.
 	SourceEncryptionKeySHA256 *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
-	// Bytes of source data in the specified range.
+	// Specifies the bytes of the source.
 	SourceRange *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
 // AppendBlobClientAppendBlockOptions contains the optional parameters for the AppendBlobClient.AppendBlock method.
 type AppendBlobClientAppendBlockOptions struct {
-	// Optional conditional header, used only for the Append Block operation. A number indicating the byte offset to compare.
-	// Append Block will succeed only if the append position is equal to this number. If it is not, the request will fail with
-	// the AppendPositionConditionNotMet error (HTTP status code 412 - Precondition Failed).
+	// A byte offset where the operation will only succeed if the append position is equal. If not, the request will fail with
+	// AppendPositionConditionNotMet.
 	AppendPosition *int64
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Optional conditional header. The max length in bytes permitted for the append blob. If the Append Block operation would
-	// cause the blob to exceed that limit or if the blob size is already greater than the value specified in this header, the
-	// request will fail with MaxBlobSizeConditionNotMet error (HTTP status code 412 - Precondition Failed).
+	// The max length of the blob. If the operation would cause the blob to exceed that limit or if the blob size is already greater
+	// than the value specified, the request will fail with MaxBlobSizeConditionNotMet.
 	MaxSize *int64
 
 	// Required if the request body is a structured message. Specifies the message schema version and properties.
@@ -163,126 +147,116 @@ type AppendBlobClientAppendBlockOptions struct {
 	// body. Will always be smaller than Content-Length.
 	StructuredContentLength *int64
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
 // AppendBlobClientCreateOptions contains the optional parameters for the AppendBlobClient.Create method.
 type AppendBlobClientCreateOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // AppendBlobClientSealOptions contains the optional parameters for the AppendBlobClient.Seal method.
 type AppendBlobClientSealOptions struct {
-	// Optional conditional header, used only for the Append Block operation. A number indicating the byte offset to compare.
-	// Append Block will succeed only if the append position is equal to this number. If it is not, the request will fail with
-	// the AppendPositionConditionNotMet error (HTTP status code 412 - Precondition Failed).
+	// A byte offset where the operation will only succeed if the append position is equal. If not, the request will fail with
+	// AppendPositionConditionNotMet.
 	AppendPosition *int64
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -295,7 +269,7 @@ type BlobClientAbortCopyFromURLOptions struct {
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -305,57 +279,54 @@ type BlobClientAcquireLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Optional. The proposed lease ID for the container.
+	// The proposed lease ID for the lease.
 	ProposedLeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // BlobClientBreakLeaseOptions contains the optional parameters for the BlobClient.BreakLease method.
 type BlobClientBreakLeaseOptions struct {
-	// For a break operation, proposed duration the lease should continue before it is broken, in seconds, between 0 and 60. This
-	// break period is only used if it is shorter than the time remaining on the lease. If longer, the time remaining on the lease
-	// is used. A new lease will not be available before the break period has expired, but the lease may be held for longer than
-	// the break period. If this header does not appear with a break operation, a fixed-duration lease breaks after the remaining
-	// lease period elapses, and an infinite lease breaks immediately.
+	// Proposed duration the lease should continue before it is broken, in seconds, between 0 and 60. This break period is only
+	// used if it is shorter than the time remaining on the lease. If longer, the time remaining on the lease is used.
 	BreakPeriod *int32
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -365,96 +336,95 @@ type BlobClientChangeLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // BlobClientCopyFromURLOptions contains the optional parameters for the BlobClient.CopyFromURL method.
 type BlobClientCopyFromURLOptions struct {
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.
+	// Only the Bearer authorization scheme is supported, and the value must be a valid OAuth access token for the copy source.
 	CopySourceAuthorization *string
 
-	// Optional, default 'replace'. Indicates if source tags should be copied or replaced with the tags specified by x-ms-tags.
+	// Indicates if source tags should be copied or replaced with the tags specified. Default is 'Replace'.
 	CopySourceTags *BlobCopySourceTags
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// Valid value is backup
+	// Specifies the file request token intent.
 	FileRequestIntent *FileShareTokenIntent
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// Specify the md5 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the MD5 hash calculated for the range of bytes that must be read from the copy source.
 	SourceContentMD5 []byte
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
 	// The tier to be set on the blob.
 	Tier *AccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -464,36 +434,31 @@ type BlobClientCreateSnapshotOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -502,7 +467,7 @@ type BlobClientCreateSnapshotOptions struct {
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -513,67 +478,60 @@ type BlobClientDeleteImmutabilityPolicyOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
 // BlobClientDeleteOptions contains the optional parameters for the BlobClient.Delete method.
 type BlobClientDeleteOptions struct {
-	// Specify this header value to operate only on a blob if the access-tier has been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if the access-tier has been modified since the specified date-time.
 	AccessTierIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if the access-tier has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if the access-tier has not been modified since the specified date-time.
 	AccessTierIfUnmodifiedSince *time.Time
 
-	// Optional. Only possible value is 'permanent', which specifies to permanently delete a blob if blob soft delete is enabled.
+	// The delete type.
 	BlobDeleteType *DeleteType
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Required if the blob has associated snapshots. Specify one of the following two options: include: Delete the base blob
-	// and all of its snapshots. only: Delete only the blob's snapshots and not the blob itself
+	// Required if the blob has associated snapshots. Specifies the delete behavior.
 	DeleteSnapshots *DeleteSnapshotsOptionType
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -582,63 +540,56 @@ type BlobClientDownloadOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Return only the bytes of the blob in the specified range.
+	// Specifies the range of the blob to operate on.
 	Range *string
 
-	// Optional. When this header is set to true and specified together with the Range header, the service returns the CRC64 hash
-	// for the range, as long as the range is less than or equal to 4 MB in size.
+	// When set to true and the request includes a Range header, the service returns the CRC64 hash for the range, as long as
+	// the range is less than or equal to 4 MiB in size.
 	RangeGetContentCRC64 *bool
 
-	// When set to true and specified together with the Range, the service returns the MD5 hash for the range, as long as the
-	// range is less than or equal to 4 MB in size.
+	// When set to true and specified together with the `Range` header, the service returns the MD5 hash for the range, as long
+	// as the range is less than or equal to 4 MiB in size.
 	RangeGetContentMD5 *bool
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
 	// Specifies the response content should be returned as a structured message and specifies the message schema version and
 	// properties.
 	StructuredBodyType *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -647,7 +598,7 @@ type BlobClientGetAccountInfoOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -657,48 +608,41 @@ type BlobClientGetPropertiesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -707,35 +651,32 @@ type BlobClientGetTagsOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// Specify an ETag value to operate only on blobs without a matching value.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -744,22 +685,22 @@ type BlobClientReleaseLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -769,22 +710,22 @@ type BlobClientRenewLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -794,60 +735,57 @@ type BlobClientSetExpiryOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The time this blob will expire.
+	// The date-time this blob will expire.
 	ExpiresOn *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // BlobClientSetHTTPHeadersOptions contains the optional parameters for the BlobClient.SetHTTPHeaders method.
 type BlobClientSetHTTPHeadersOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -857,23 +795,20 @@ type BlobClientSetImmutabilityPolicyOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -882,17 +817,14 @@ type BlobClientSetLegalHoldOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -901,36 +833,31 @@ type BlobClientSetMetadataOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -939,7 +866,7 @@ type BlobClientSetMetadataOptions struct {
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -949,37 +876,35 @@ type BlobClientSetTagsOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// Specify an ETag value to operate only on blobs without a matching value.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
@@ -988,94 +913,89 @@ type BlobClientSetTierOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// If an object is in rehydrate pending state then this header is returned with priority of rehydrate. Valid values are High
-	// and Standard.
+	// The priority of the rehydration operation.
 	RehydratePriority *RehydratePriority
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// The version id parameter is an opaque DateTime value that, when present, specifies the version of the blob to operate on.
-	// It's for service version 2019-10-10 and newer.
+	// Specifies the version ID of the blob.
 	VersionID *string
 }
 
 // BlobClientStartCopyFromURLOptions contains the optional parameters for the BlobClient.StartCopyFromURL method.
 type BlobClientStartCopyFromURLOptions struct {
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// If an object is in rehydrate pending state then this header is returned with priority of rehydrate. Valid values are High
-	// and Standard.
+	// The priority of the rehydration operation.
 	RehydratePriority *RehydratePriority
 
-	// Overrides the sealed state of the destination blob. Service version 2019-12-12 and newer.
+	// Overrides the sealed state of the destination blob.
 	SealBlob *bool
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a source blob with matching tags.
 	SourceIfTags *string
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
 	// The tier to be set on the blob.
 	Tier *AccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1085,83 +1005,75 @@ type BlobClientUndeleteOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // BlockBlobClientCommitBlockListOptions contains the optional parameters for the BlockBlobClient.CommitBlockList method.
 type BlockBlobClientCommitBlockListOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
@@ -1170,15 +1082,14 @@ type BlockBlobClientCommitBlockListOptions struct {
 	// The tier to be set on the blob.
 	Tier *AccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
@@ -1187,18 +1098,16 @@ type BlockBlobClientGetBlockListOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1208,43 +1117,37 @@ type BlockBlobClientQueryOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1254,64 +1157,58 @@ type BlockBlobClientStageBlockFromURLOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.
+	// Only the Bearer authorization scheme is supported, and the value must be a valid OAuth access token for the copy source.
 	CopySourceAuthorization *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// Valid value is backup
+	// Specifies the file request token intent.
 	FileRequestIntent *FileShareTokenIntent
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specify the crc64 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the CRC64 calculated for the range of bytes that must be read from the source.
 	SourceContentCRC64 []byte
 
-	// Specify the md5 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the MD5 hash calculated for the range of bytes that must be read from the copy source.
 	SourceContentMD5 []byte
 
-	// The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided
-	// if the x-ms-source-encryption-key is provided.
+	// The algorithm used to produce the source encryption key hash. Must be provided if the source encryption key is provided.
 	SourceEncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Specifies the source encryption key to use to encrypt the source data provided in the request.
+	// Specifies the encryption key to use to decrypt the source data provided in the request.
 	SourceEncryptionKey *string
 
-	// The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided.
+	// The SHA-256 hash of the provided source encryption key. Must be provided if the source encryption key is provided.
 	SourceEncryptionKeySHA256 *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
-	// Bytes of source data in the specified range.
+	// Specifies the bytes of the source.
 	SourceRange *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1321,21 +1218,16 @@ type BlockBlobClientStageBlockOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -1348,90 +1240,81 @@ type BlockBlobClientStageBlockOptions struct {
 	// body. Will always be smaller than Content-Length.
 	StructuredContentLength *int64
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
 // BlockBlobClientUploadBlobFromURLOptions contains the optional parameters for the BlockBlobClient.UploadBlobFromURL method.
 type BlockBlobClientUploadBlobFromURLOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.
+	// Only the Bearer authorization scheme is supported, and the value must be a valid OAuth access token for the copy source.
 	CopySourceAuthorization *string
 
-	// Optional, default is true. Indicates if properties from the source blob should be copied.
+	// Indicates if properties from the source blob should be copied. Default is true.
 	CopySourceBlobProperties *bool
 
-	// Optional, default 'replace'. Indicates if source tags should be copied or replaced with the tags specified by x-ms-tags.
+	// Indicates if source tags should be copied or replaced with the tags specified. Default is 'Replace'.
 	CopySourceTags *BlobCopySourceTags
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// Valid value is backup
+	// Specifies the file request token intent.
 	FileRequestIntent *FileShareTokenIntent
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -1440,118 +1323,108 @@ type BlockBlobClientUploadBlobFromURLOptions struct {
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// Specify the md5 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the MD5 hash calculated for the range of bytes that must be read from the copy source.
 	SourceContentMD5 []byte
 
-	// The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided
-	// if the x-ms-source-encryption-key is provided.
+	// The algorithm used to produce the source encryption key hash. Must be provided if the source encryption key is provided.
 	SourceEncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Specifies the source encryption key to use to encrypt the source data provided in the request.
+	// Specifies the encryption key to use to decrypt the source data provided in the request.
 	SourceEncryptionKey *string
 
-	// The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided.
+	// The SHA-256 hash of the provided source encryption key. Must be provided if the source encryption key is provided.
 	SourceEncryptionKeySHA256 *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a source blob with matching tags.
 	SourceIfTags *string
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
 	// The tier to be set on the blob.
 	Tier *AccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
 // BlockBlobClientUploadOptions contains the optional parameters for the BlockBlobClient.Upload method.
 type BlockBlobClientUploadOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
@@ -1567,15 +1440,14 @@ type BlockBlobClientUploadOptions struct {
 	// The tier to be set on the blob.
 	Tier *AccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
@@ -1584,39 +1456,36 @@ type ContainerClientAcquireLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Optional. The proposed lease ID for the container.
+	// The proposed lease ID for the lease.
 	ProposedLeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // ContainerClientBreakLeaseOptions contains the optional parameters for the ContainerClient.BreakLease method.
 type ContainerClientBreakLeaseOptions struct {
-	// For a break operation, proposed duration the lease should continue before it is broken, in seconds, between 0 and 60. This
-	// break period is only used if it is shorter than the time remaining on the lease. If longer, the time remaining on the lease
-	// is used. A new lease will not be available before the break period has expired, but the lease may be held for longer than
-	// the break period. If this header does not appear with a break operation, a fixed-duration lease breaks after the remaining
-	// lease period elapses, and an infinite lease breaks immediately.
+	// Proposed duration the lease should continue before it is broken, in seconds, between 0 and 60. This break period is only
+	// used if it is shorter than the time remaining on the lease. If longer, the time remaining on the lease is used.
 	BreakPeriod *int32
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1626,13 +1495,13 @@ type ContainerClientChangeLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1645,18 +1514,16 @@ type ContainerClientCreateOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the default encryption scope to set on the container and use for all
-	// future writes.
+	// Specifies the default encryption scope to set on the container and use for all future requests.
 	DefaultEncryptionScope *string
 
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// If a blob has a lease and the lease is of infinite duration then the value of this header is set to true, otherwise it
-	// is set to false.
+	// Whether to prevent encryption scope override.
 	PreventEncryptionScopeOverride *bool
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1666,16 +1533,16 @@ type ContainerClientDeleteOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1685,20 +1552,17 @@ type ContainerClientFilterBlobsOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Include this parameter to specify one or more datasets to include in the response.
+	// Specify to include additional, optional information.
 	Include []FilterBlobsIncludeItem
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1711,7 +1575,7 @@ type ContainerClientGetAccessPolicyOptions struct {
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1721,7 +1585,7 @@ type ContainerClientGetAccountInfoOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1734,38 +1598,35 @@ type ContainerClientGetPropertiesOptions struct {
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
-// ContainerClientListBlobFlatSegmentOptions contains the optional parameters for the ContainerClient.NewListBlobFlatSegmentPager
+// ContainerClientListBlobFlatSegmentOptions contains the optional parameters for the ContainerClient.ListBlobFlatSegment
 // method.
 type ContainerClientListBlobFlatSegmentOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Include this parameter to specify one or more datasets to include in the response.
+	// Specify to include additional, optional information.
 	Include []ListBlobsIncludeItem
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// Filters the results to return only containers whose name begins with the specified prefix.
+	// Filters the results to return only resources whose name begins with the specified prefix.
 	Prefix *string
 
-	// Specifies the relative path to list paths from. For non-recursive list, only one entity level is supported; For recursive
+	// Specifies the relative path to list paths from. For non-recursive list, only one entity level is supported; for recursive
 	// list, multiple entity levels are supported. (Inclusive)
 	StartFrom *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1776,27 +1637,24 @@ type ContainerClientListBlobHierarchySegmentOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Include this parameter to specify one or more datasets to include in the response.
+	// Specify to include additional, optional information.
 	Include []ListBlobsIncludeItem
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// Filters the results to return only containers whose name begins with the specified prefix.
+	// Filters the results to return only resources whose name begins with the specified prefix.
 	Prefix *string
 
-	// Specifies the relative path to list paths from. For non-recursive list, only one entity level is supported; For recursive
+	// Specifies the relative path to list paths from. For non-recursive list, only one entity level is supported; for recursive
 	// list, multiple entity levels are supported. (Inclusive)
 	StartFrom *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1806,13 +1664,13 @@ type ContainerClientReleaseLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1825,7 +1683,7 @@ type ContainerClientRenameOptions struct {
 	// A lease ID for the source path. If specified, the source path must have an active lease and the lease ID must match.
 	SourceLeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1835,13 +1693,13 @@ type ContainerClientRenewLeaseOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1851,13 +1709,13 @@ type ContainerClientRestoreOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-12-12 and later. Specifies the name of the deleted container to restore.
+	// Specifies the name of the deleted container to restore.
 	DeletedContainerName *string
 
-	// Optional. Version 2019-12-12 and later. Specifies the version of the deleted container to restore.
+	// Specifies the version of the deleted container to restore.
 	DeletedContainerVersion *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1870,16 +1728,16 @@ type ContainerClientSetAccessPolicyOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1889,7 +1747,7 @@ type ContainerClientSetMetadataOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -1898,7 +1756,7 @@ type ContainerClientSetMetadataOptions struct {
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1908,7 +1766,7 @@ type ContainerClientSubmitBatchOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1918,51 +1776,46 @@ type PageBlobClientClearPagesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has the specified sequence number.
+	// Specify this value to operate only on a blob if it has the specified sequence number.
 	IfSequenceNumberEqualTo *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than the specified.
 	IfSequenceNumberLessThan *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than or equal to the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than or equal to the specified.
 	IfSequenceNumberLessThanOrEqualTo *int64
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -1972,111 +1825,102 @@ type PageBlobClientCopyIncrementalOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
 // PageBlobClientCreateOptions contains the optional parameters for the PageBlobClient.Create method.
 type PageBlobClientCreateOptions struct {
-	// Optional. Sets the blob's cache control. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.
 	BlobCacheControl *string
 
-	// Optional. Sets the blob's content disposition. If specified, this property is stored with the blob and returned with a
-	// read request.
+	// Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read
+	// request.
 	BlobContentDisposition *string
 
-	// Optional. Sets the blob's content encoding. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentEncoding *string
 
-	// Optional. Set the blob's content language. If specified, this property is stored with the blob and returned with a read
-	// request.
+	// Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentLanguage *string
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.
 	BlobContentMD5 []byte
 
-	// Optional. Sets the blob's content type. If specified, this property is stored with the blob and returned with a read request.
+	// Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.
 	BlobContentType *string
 
-	// Set for page blobs only. The sequence number is a user-controlled value that you can use to track requests. The value of
-	// the sequence number must be between 0 and 2^63 - 1.
+	// A value that can be used to track the request. The value of the sequence number must be between 0 and 2^63 - 1.
 	BlobSequenceNumber *int64
 
-	// Optional. Used to set blob tags in various blob operations.
+	// The blob tags.
 	BlobTagsString *string
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
-	// Specifies the date time when the blobs immutability policy is set to expire.
+	// The date-time that indicates the time at which the blob immutability policy will expire.
 	ImmutabilityPolicyExpiry *time.Time
 
-	// Specifies the immutability policy mode to set on the blob.
+	// Indicates the immutability policy mode of the blob.
 	ImmutabilityPolicyMode *ImmutabilityPolicySetting
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specified if a legal hold should be set on the blob.
+	// Indicates whether the blob has a legal hold.
 	LegalHold *bool
 
 	// The metadata headers.
 	Metadata map[string]*string
 
-	// Optional. Indicates the tier to be set on the page blob.
+	// Indicates the tier to be set on the page blob.
 	Tier *PremiumPageBlobAccessTier
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2086,53 +1930,44 @@ type PageBlobClientGetPageRangesDiffOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// Optional. This header is only supported in service versions 2019-04-19 and after and specifies the URL of a previous snapshot
-	// of the target blob. The response will only contain pages that were changed between the target blob and its previous snapshot.
+	// Specifies the previous snapshot URL to be compared in the diff.
 	PrevSnapshotURL *string
 
-	// Optional in version 2015-07-08 and newer. The prevsnapshot parameter is a DateTime value that specifies that the response
-	// will contain only pages that were changed between target blob and previous snapshot. Changed pages include both updated
-	// and cleared pages. The target blob may be a snapshot, as long as the snapshot specified by prevsnapshot is the older of
-	// the two. Note that incremental snapshots are currently supported only for blobs created on or after January 1, 2016.
+	// Specifies the previous snapshot to be compared in the diff.
 	Prevsnapshot *string
 
-	// Return only the bytes of the blob in the specified range.
+	// Specifies the range of the blob to operate on.
 	Range *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2142,43 +1977,38 @@ type PageBlobClientGetPageRangesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// Return only the bytes of the blob in the specified range.
+	// Specifies the range of the blob to operate on.
 	Range *string
 
-	// The snapshot parameter is an opaque DateTime value that, when present, specifies the blob snapshot to retrieve. For more
-	// information on working with blob snapshots, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/creating-a-snapshot-of-a-blob">Creating
-	// a Snapshot of a Blob.</a>
+	// Specifies the snapshot of the blob.
 	Snapshot *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2188,42 +2018,37 @@ type PageBlobClientResizeOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2231,32 +2056,31 @@ type PageBlobClientResizeOptions struct {
 // PageBlobClientUpdateSequenceNumberOptions contains the optional parameters for the PageBlobClient.UpdateSequenceNumber
 // method.
 type PageBlobClientUpdateSequenceNumberOptions struct {
-	// Set for page blobs only. The sequence number is a user-controlled value that you can use to track requests. The value of
-	// the sequence number must be between 0 and 2^63 - 1.
+	// A value that can be used to track the request. The value of the sequence number must be between 0 and 2^63 - 1.
 	BlobSequenceNumber *int64
 
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2266,85 +2090,79 @@ type PageBlobClientUploadPagesFromURLOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.
+	// Only the Bearer authorization scheme is supported, and the value must be a valid OAuth access token for the copy source.
 	CopySourceAuthorization *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// Valid value is backup
+	// Specifies the file request token intent.
 	FileRequestIntent *FileShareTokenIntent
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has the specified sequence number.
+	// Specify this value to operate only on a blob if it has the specified sequence number.
 	IfSequenceNumberEqualTo *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than the specified.
 	IfSequenceNumberLessThan *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than or equal to the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than or equal to the specified.
 	IfSequenceNumberLessThanOrEqualTo *int64
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
 	LeaseID *string
 
-	// Specify the crc64 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the CRC64 calculated for the range of bytes that must be read from the source.
 	SourceContentCRC64 []byte
 
-	// Specify the md5 calculated for the range of bytes that must be read from the copy source.
+	// Specifies the MD5 hash calculated for the range of bytes that must be read from the copy source.
 	SourceContentMD5 []byte
 
-	// The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided
-	// if the x-ms-source-encryption-key is provided.
+	// The algorithm used to produce the source encryption key hash. Must be provided if the source encryption key is provided.
 	SourceEncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Specifies the source encryption key to use to encrypt the source data provided in the request.
+	// Specifies the encryption key to use to decrypt the source data provided in the request.
 	SourceEncryptionKey *string
 
-	// The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided.
+	// The SHA-256 hash of the provided source encryption key. Must be provided if the source encryption key is provided.
 	SourceEncryptionKeySHA256 *string
 
-	// Specify an ETag value to operate only on blobs with a matching value.
+	// Specify this value to operate only on a source blob with a matching Etag value.
 	SourceIfMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob if it has been modified since the specified date-time.
 	SourceIfModifiedSince *time.Time
 
-	// Specify this header value to operate only on a blob if it has been modified since the specified date/time.
+	// Specify this value to operate only on a source blob with a non-matching Etag value.
 	SourceIfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has not been modified since the specified date/time.
+	// Specify this header value to operate only on a blob if it has not been modified since the specified date-time.
 	SourceIfUnmodifiedSince *time.Time
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2354,45 +2172,40 @@ type PageBlobClientUploadPagesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the algorithm to use for encryption. If not specified, the default is
-	// AES256.
+	// The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.
 	EncryptionAlgorithm *EncryptionAlgorithmType
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption key to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption key to use to encrypt the data provided in the request.
 	EncryptionKey *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the SHA256 hash of the encryption key used to encrypt the data provided
-	// in the request. This header is only used for encryption with a customer-provided key. If the request is authenticated with
-	// a client token, this header should be specified using the SHA256 hash of the encryption key.
+	// The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.
 	EncryptionKeySHA256 *string
 
-	// Optional. Version 2019-07-07 and later. Specifies the encryption scope to use to encrypt the data provided in the request.
-	// If not specified, the request will be encrypted with the root account key.
+	// Specifies the encryption scope used to encrypt the data.
 	EncryptionScope *string
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a matching Etag value.
 	IfMatch *azcore.ETag
 
-	// A date-time value. A request is made under the condition that the resource has been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has been modified since the specified date-time.
 	IfModifiedSince *time.Time
 
-	// A condition that must be met in order for the request to be processed.
+	// Specify this value to operate only on a blob with a non-matching Etag value.
 	IfNoneMatch *azcore.ETag
 
-	// Specify this header value to operate only on a blob if it has the specified sequence number.
+	// Specify this value to operate only on a blob if it has the specified sequence number.
 	IfSequenceNumberEqualTo *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than the specified.
 	IfSequenceNumberLessThan *int64
 
-	// Specify this header value to operate only on a blob if it has a sequence number less than or equal to the specified.
+	// Specify this value to operate only on a blob if it has a sequence number less than or equal to the specified.
 	IfSequenceNumberLessThanOrEqualTo *int64
 
-	// Specify a SQL where clause on blob tags to operate only on blobs with a matching value.
+	// Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.
 	IfTags *string
 
-	// A date-time value. A request is made under the condition that the resource has not been modified since the specified date-time.
+	// Specify this value to operate only on a blob if it has not been modified since the specified date-time.
 	IfUnmodifiedSince *time.Time
 
 	// If specified, the operation only succeeds if the resource's lease is active and matches this ID.
@@ -2405,15 +2218,14 @@ type PageBlobClientUploadPagesOptions struct {
 	// body. Will always be smaller than Content-Length.
 	StructuredContentLength *int64
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 
-	// Specify the transactional crc64 for the body, to be validated by the service.
+	// Specifies the transactional CRC64 hash for the body.
 	TransactionalContentCRC64 []byte
 
-	// Optional. An MD5 hash of the blob content. Note that this hash is not validated, as the hashes for the individual blocks
-	// were validated when each was uploaded.
+	// Specifies the transactional MD5 hash for the body.
 	TransactionalContentMD5 []byte
 }
 
@@ -2422,20 +2234,17 @@ type ServiceClientFilterBlobsOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Include this parameter to specify one or more datasets to include in the response.
+	// Specify to include additional, optional information.
 	Include []FilterBlobsIncludeItem
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2445,7 +2254,7 @@ type ServiceClientGetAccountInfoOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2455,7 +2264,7 @@ type ServiceClientGetPropertiesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2465,7 +2274,7 @@ type ServiceClientGetStatisticsOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2475,34 +2284,31 @@ type ServiceClientGetUserDelegationKeyOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
 
-// ServiceClientListContainersSegmentOptions contains the optional parameters for the ServiceClient.NewListContainersSegmentPager
+// ServiceClientListContainersSegmentOptions contains the optional parameters for the ServiceClient.ListContainersSegment
 // method.
 type ServiceClientListContainersSegmentOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// Include this parameter to specify that the container's metadata be returned as part of the response body.
+	// Specify to include additional, optional information.
 	Include []ListContainersIncludeType
 
-	// A string value that identifies the portion of the list of containers to be returned with the next listing operation. The
-	// operation returns the NextMarker value within the response body if the listing operation did not return all containers
-	// remaining to be listed with the current page. The NextMarker value can be used as the value for the marker parameter in
-	// a subsequent call to request the next page of list items. The marker value is opaque to the client.
+	// An opaque string value that identifies the portion of the result set to return with this operation.
 	Marker *string
 
-	// Specifies the maximum number of containers to return. If the request does not specify maxresults, or specifies a value
-	// greater than 5000, the server will return up to 5000 items.
+	// Specifies the maximum number of resources to return. If the request does not specify maxresults, or specifies a value greater
+	// than 5000, the server will return up to 5000 items.
 	Maxresults *int32
 
-	// Filters the results to return only containers whose name begins with the specified prefix.
+	// Filters the results to return only resources whose name begins with the specified prefix.
 	Prefix *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2512,7 +2318,7 @@ type ServiceClientSetPropertiesOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }
@@ -2522,7 +2328,7 @@ type ServiceClientSubmitBatchOptions struct {
 	// An opaque, globally-unique, client-generated string identifier for the request.
 	ClientRequestID *string
 
-	// The timeout parameter is expressed in seconds. For more information, see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations">Setting
+	// The timeout parameter is expressed in seconds. For more information, see <a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\">Setting
 	// Timeouts for Blob Service Operations.</a>
 	Timeout *int32
 }

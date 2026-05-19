@@ -8,35 +8,31 @@ import (
 	"context"
 	"encoding/xml"
 	"fmt"
-	"io"
-	"net/http"
-	"strconv"
-	"strings"
-	"time"
-
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
 )
-
-const defaultContainerClientVersion string = "2026-04-06"
 
 // ContainerClient contains the methods for the Container group.
 // Don't use this type directly, use a constructor function instead.
 //
-// Generated from API version 2026-04-06
+// Generated from API version 2026-06-06
 type ContainerClient struct {
 	internal *azcore.Client
 	url      string
 }
 
-// AcquireLease - The Acquire Lease operation requests a new lease on a container. The lease lock duration can be 15 to 60
-// seconds, or can be infinite.
+// AcquireLease - Requests a new lease on the specified container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - duration - Specifies the duration of the lease, in seconds, or negative one (-1) for a lease that never expires. A non-infinite
-//     lease can be between 15 and 60 seconds. A lease duration cannot be changed using renew or change.
+//     lease can be between 15 and 60 seconds.
 //   - options - ContainerClientAcquireLeaseOptions contains the optional parameters for the ContainerClient.AcquireLease method.
 func (client *ContainerClient) AcquireLease(ctx context.Context, duration int32, options *ContainerClientAcquireLeaseOptions) (ContainerClientAcquireLeaseResponse, error) {
 	var err error
@@ -82,7 +78,7 @@ func (client *ContainerClient) acquireLeaseCreateRequest(ctx context.Context, du
 	if options != nil && options.ProposedLeaseID != nil {
 		req.Raw().Header["x-ms-proposed-lease-id"] = []string{*options.ProposedLeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -121,8 +117,8 @@ func (client *ContainerClient) acquireLeaseHandleResponse(resp *http.Response) (
 	return result, nil
 }
 
-// BreakLease - The Break Lease operation ends a lease and ensures that another client can't acquire a new lease until the
-// current lease period has expired.
+// BreakLease - Ends a lease and ensures that another client can't acquire a new lease until the current lease period has
+// expired.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientBreakLeaseOptions contains the optional parameters for the ContainerClient.BreakLease method.
 func (client *ContainerClient) BreakLease(ctx context.Context, options *ContainerClientBreakLeaseOptions) (ContainerClientBreakLeaseResponse, error) {
@@ -168,7 +164,7 @@ func (client *ContainerClient) breakLeaseCreateRequest(ctx context.Context, opti
 	if options != nil && options.BreakPeriod != nil {
 		req.Raw().Header["x-ms-lease-break-period"] = []string{strconv.FormatInt(int64(*options.BreakPeriod), 10)}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -212,11 +208,10 @@ func (client *ContainerClient) breakLeaseHandleResponse(resp *http.Response) (Co
 	return result, nil
 }
 
-// ChangeLease - The Change Lease operation is used to change the ID of an existing lease.
+// ChangeLease - Change the ID of an existing lease.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - leaseID - Required. A lease ID for the source path. If specified, the source path must have an active lease and the lease
-//     ID must match.
-//   - proposedLeaseID - Required. The proposed lease ID for the container.
+//   - leaseID - A lease ID for the resource. The resource must have an active lease and the lease ID must match.
+//   - proposedLeaseID - The proposed lease ID for the lease.
 //   - options - ContainerClientChangeLeaseOptions contains the optional parameters for the ContainerClient.ChangeLease method.
 func (client *ContainerClient) ChangeLease(ctx context.Context, leaseID string, proposedLeaseID string, options *ContainerClientChangeLeaseOptions) (ContainerClientChangeLeaseResponse, error) {
 	var err error
@@ -260,7 +255,7 @@ func (client *ContainerClient) changeLeaseCreateRequest(ctx context.Context, lea
 	req.Raw().Header["x-ms-lease-action"] = []string{"change"}
 	req.Raw().Header["x-ms-lease-id"] = []string{leaseID}
 	req.Raw().Header["x-ms-proposed-lease-id"] = []string{proposedLeaseID}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -299,7 +294,7 @@ func (client *ContainerClient) changeLeaseHandleResponse(resp *http.Response) (C
 	return result, nil
 }
 
-// Create - Creates a new container under the specified account. If the container with the same name already exists, the operation
+// Create - Creates a new container in the specified account. If the container with the same name already exists, the operation
 // fails.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientCreateOptions contains the optional parameters for the ContainerClient.Create method.
@@ -352,7 +347,7 @@ func (client *ContainerClient) createCreateRequest(ctx context.Context, options 
 			}
 		}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -388,8 +383,7 @@ func (client *ContainerClient) createHandleResponse(resp *http.Response) (Contai
 	return result, nil
 }
 
-// Delete - operation marks the specified container for deletion. The container and any blobs contained within it are later
-// deleted during garbage collection
+// Delete - Deletes the specified container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientDeleteOptions contains the optional parameters for the ContainerClient.Delete method.
 func (client *ContainerClient) Delete(ctx context.Context, options *ContainerClientDeleteOptions) (ContainerClientDeleteResponse, error) {
@@ -434,7 +428,7 @@ func (client *ContainerClient) deleteCreateRequest(ctx context.Context, options 
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -460,10 +454,9 @@ func (client *ContainerClient) deleteHandleResponse(resp *http.Response) (Contai
 	return result, nil
 }
 
-// FilterBlobs - The Filter Blobs operation enables callers to list blobs in a container whose tags match a given search expression.
-// Filter blobs searches within the given container.
+// FilterBlobs - Lists blobs in the specified container whose tags match a given search expression.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - filterExpression - Filters the results to return only to return only blobs whose tags match the specified expression.
+//   - filterExpression - Filters the results to return only blobs whose tags match the specified expression.
 //   - options - ContainerClientFilterBlobsOptions contains the optional parameters for the ContainerClient.FilterBlobs method.
 func (client *ContainerClient) FilterBlobs(ctx context.Context, filterExpression string, options *ContainerClientFilterBlobsOptions) (ContainerClientFilterBlobsResponse, error) {
 	var err error
@@ -509,7 +502,7 @@ func (client *ContainerClient) filterBlobsCreateRequest(ctx context.Context, fil
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -518,9 +511,6 @@ func (client *ContainerClient) filterBlobsHandleResponse(resp *http.Response) (C
 	result := ContainerClientFilterBlobsResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -541,8 +531,7 @@ func (client *ContainerClient) filterBlobsHandleResponse(resp *http.Response) (C
 	return result, nil
 }
 
-// GetAccessPolicy - gets the permissions for the specified container. The permissions indicate whether container data may
-// be accessed publicly.
+// GetAccessPolicy - Gets the permissions for the specified container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientGetAccessPolicyOptions contains the optional parameters for the ContainerClient.GetAccessPolicy
 //     method.
@@ -583,7 +572,7 @@ func (client *ContainerClient) getAccessPolicyCreateRequest(ctx context.Context,
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -595,9 +584,6 @@ func (client *ContainerClient) getAccessPolicyHandleResponse(resp *http.Response
 	}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -628,7 +614,7 @@ func (client *ContainerClient) getAccessPolicyHandleResponse(resp *http.Response
 	return result, nil
 }
 
-// GetAccountInfo - Returns the sku name and account kind
+// GetAccountInfo - Returns information about the storage account.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientGetAccountInfoOptions contains the optional parameters for the ContainerClient.GetAccountInfo
 //     method.
@@ -665,7 +651,7 @@ func (client *ContainerClient) getAccountInfoCreateRequest(ctx context.Context, 
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -704,8 +690,8 @@ func (client *ContainerClient) getAccountInfoHandleResponse(resp *http.Response)
 	return result, nil
 }
 
-// GetProperties - returns all user-defined metadata and system properties for the specified container. The data returned
-// does not include the container's list of blobs
+// GetProperties - Returns all user-defined metadata and system properties for the specified container. The data returned
+// does not include the container's list of blobs.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientGetPropertiesOptions contains the optional parameters for the ContainerClient.GetProperties method.
 func (client *ContainerClient) GetProperties(ctx context.Context, options *ContainerClientGetPropertiesOptions) (ContainerClientGetPropertiesResponse, error) {
@@ -744,7 +730,7 @@ func (client *ContainerClient) getPropertiesCreateRequest(ctx context.Context, o
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -831,36 +817,26 @@ func (client *ContainerClient) getPropertiesHandleResponse(resp *http.Response) 
 	return result, nil
 }
 
-// NewListBlobFlatSegmentPager - The List Blobs operation returns a list of the blobs under the specified container.
-//   - options - ContainerClientListBlobFlatSegmentOptions contains the optional parameters for the ContainerClient.NewListBlobFlatSegmentPager
+// ListBlobFlatSegment - Returns a list of the blobs in the specified container.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - ContainerClientListBlobFlatSegmentOptions contains the optional parameters for the ContainerClient.ListBlobFlatSegment
 //     method.
-func (client *ContainerClient) NewListBlobFlatSegmentPager(options *ContainerClientListBlobFlatSegmentOptions) *runtime.Pager[ContainerClientListBlobFlatSegmentResponse] {
-	return runtime.NewPager(runtime.PagingHandler[ContainerClientListBlobFlatSegmentResponse]{
-		More: func(page ContainerClientListBlobFlatSegmentResponse) bool {
-			return page.NextMarker != nil && len(*page.NextMarker) > 0
-		},
-		Fetcher: func(ctx context.Context, page *ContainerClientListBlobFlatSegmentResponse) (ContainerClientListBlobFlatSegmentResponse, error) {
-			nextOpts := ContainerClientListBlobFlatSegmentOptions{}
-			if options != nil {
-				nextOpts = *options
-			}
-			if page != nil {
-				nextOpts.Marker = page.NextMarker
-			}
-			req, err := client.listBlobFlatSegmentCreateRequest(ctx, &nextOpts)
-			if err != nil {
-				return ContainerClientListBlobFlatSegmentResponse{}, err
-			}
-			resp, err := client.internal.Pipeline().Do(req)
-			if err != nil {
-				return ContainerClientListBlobFlatSegmentResponse{}, err
-			}
-			if !runtime.HasStatusCode(resp, http.StatusOK) {
-				return ContainerClientListBlobFlatSegmentResponse{}, runtime.NewResponseError(resp)
-			}
-			return client.listBlobFlatSegmentHandleResponse(resp)
-		},
-	})
+func (client *ContainerClient) ListBlobFlatSegment(ctx context.Context, options *ContainerClientListBlobFlatSegmentOptions) (ContainerClientListBlobFlatSegmentResponse, error) {
+	var err error
+	req, err := client.listBlobFlatSegmentCreateRequest(ctx, options)
+	if err != nil {
+		return ContainerClientListBlobFlatSegmentResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return ContainerClientListBlobFlatSegmentResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusOK) {
+		err = runtime.NewResponseError(httpResp)
+		return ContainerClientListBlobFlatSegmentResponse{}, err
+	}
+	resp, err := client.listBlobFlatSegmentHandleResponse(httpResp)
+	return resp, err
 }
 
 // listBlobFlatSegmentCreateRequest creates the ListBlobFlatSegment request.
@@ -894,7 +870,7 @@ func (client *ContainerClient) listBlobFlatSegmentCreateRequest(ctx context.Cont
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -903,9 +879,6 @@ func (client *ContainerClient) listBlobFlatSegmentHandleResponse(resp *http.Resp
 	result := ContainerClientListBlobFlatSegmentResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -926,11 +899,11 @@ func (client *ContainerClient) listBlobFlatSegmentHandleResponse(resp *http.Resp
 	return result, nil
 }
 
-// NewListBlobHierarchySegmentPager - The List Blobs operation returns a list of the blobs under the specified container.
-// A delimiter can be used to traverse a virtual hierarchy of blobs as though it were a file system.
-//   - delimiter - When the request includes this parameter, the operation returns a BlobPrefix element in the response body that
-//     acts as a placeholder for all blobs whose names begin with the same substring up to the appearance of the delimiter character.
-//     The delimiter may be a single character or a string.
+// NewListBlobHierarchySegmentPager - Returns a list of the blobs in the specified container. A delimiter can be used to traverse
+// a virtual hierarchy of blobs as though it were a file system.
+//   - delimiter - If specified, the operation returns a BlobPrefix element that acts as a placeholder for all blobs whose names
+//     begin with the same substring up to the appearance of the delimiter character. The delimiter may be a single character
+//     or a string.
 //   - options - ContainerClientListBlobHierarchySegmentOptions contains the optional parameters for the ContainerClient.NewListBlobHierarchySegmentPager
 //     method.
 func (client *ContainerClient) NewListBlobHierarchySegmentPager(delimiter string, options *ContainerClientListBlobHierarchySegmentOptions) *runtime.Pager[ContainerClientListBlobHierarchySegmentResponse] {
@@ -994,7 +967,7 @@ func (client *ContainerClient) listBlobHierarchySegmentCreateRequest(ctx context
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1003,9 +976,6 @@ func (client *ContainerClient) listBlobHierarchySegmentHandleResponse(resp *http
 	result := ContainerClientListBlobHierarchySegmentResponse{}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -1026,11 +996,10 @@ func (client *ContainerClient) listBlobHierarchySegmentHandleResponse(resp *http
 	return result, nil
 }
 
-// ReleaseLease - The Release Lease operation frees the lease if it's no longer needed, so that another client can immediately
-// acquire a lease against the container.
+// ReleaseLease - Frees the lease if it's no longer needed, so that another client can immediately acquire a lease against
+// the container.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - leaseID - Required. A lease ID for the source path. If specified, the source path must have an active lease and the lease
-//     ID must match.
+//   - leaseID - A lease ID for the resource. The resource must have an active lease and the lease ID must match.
 //   - options - ContainerClientReleaseLeaseOptions contains the optional parameters for the ContainerClient.ReleaseLease method.
 func (client *ContainerClient) ReleaseLease(ctx context.Context, leaseID string, options *ContainerClientReleaseLeaseOptions) (ContainerClientReleaseLeaseResponse, error) {
 	var err error
@@ -1073,7 +1042,7 @@ func (client *ContainerClient) releaseLeaseCreateRequest(ctx context.Context, le
 	}
 	req.Raw().Header["x-ms-lease-action"] = []string{"release"}
 	req.Raw().Header["x-ms-lease-id"] = []string{leaseID}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1109,9 +1078,9 @@ func (client *ContainerClient) releaseLeaseHandleResponse(resp *http.Response) (
 	return result, nil
 }
 
-// Rename - Renames an existing container.
+// Rename - Renames the specified existing container.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - sourceContainerName - Required. Specifies the name of the container to rename.
+//   - sourceContainerName - Specifies the name of the container to rename.
 //   - options - ContainerClientRenameOptions contains the optional parameters for the ContainerClient.Rename method.
 func (client *ContainerClient) Rename(ctx context.Context, sourceContainerName string, options *ContainerClientRenameOptions) (ContainerClientRenameResponse, error) {
 	var err error
@@ -1150,7 +1119,7 @@ func (client *ContainerClient) renameCreateRequest(ctx context.Context, sourceCo
 	if options != nil && options.SourceLeaseID != nil {
 		req.Raw().Header["x-ms-source-lease-id"] = []string{*options.SourceLeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1176,10 +1145,9 @@ func (client *ContainerClient) renameHandleResponse(resp *http.Response) (Contai
 	return result, nil
 }
 
-// RenewLease - The Renew Lease operation renews an existing lease.
+// RenewLease - Renews an existing lease.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - leaseID - Required. A lease ID for the source path. If specified, the source path must have an active lease and the lease
-//     ID must match.
+//   - leaseID - A lease ID for the resource. The resource must have an active lease and the lease ID must match.
 //   - options - ContainerClientRenewLeaseOptions contains the optional parameters for the ContainerClient.RenewLease method.
 func (client *ContainerClient) RenewLease(ctx context.Context, leaseID string, options *ContainerClientRenewLeaseOptions) (ContainerClientRenewLeaseResponse, error) {
 	var err error
@@ -1222,7 +1190,7 @@ func (client *ContainerClient) renewLeaseCreateRequest(ctx context.Context, leas
 	}
 	req.Raw().Header["x-ms-lease-action"] = []string{"renew"}
 	req.Raw().Header["x-ms-lease-id"] = []string{leaseID}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1261,7 +1229,7 @@ func (client *ContainerClient) renewLeaseHandleResponse(resp *http.Response) (Co
 	return result, nil
 }
 
-// Restore - Restores a previously-deleted container.
+// Restore - Restores the specified previously-deleted container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientRestoreOptions contains the optional parameters for the ContainerClient.Restore method.
 func (client *ContainerClient) Restore(ctx context.Context, options *ContainerClientRestoreOptions) (ContainerClientRestoreResponse, error) {
@@ -1303,7 +1271,7 @@ func (client *ContainerClient) restoreCreateRequest(ctx context.Context, options
 	if options != nil && options.DeletedContainerVersion != nil {
 		req.Raw().Header["x-ms-deleted-container-version"] = []string{*options.DeletedContainerVersion}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1329,8 +1297,7 @@ func (client *ContainerClient) restoreHandleResponse(resp *http.Response) (Conta
 	return result, nil
 }
 
-// SetAccessPolicy - sets the permissions for the specified container. The permissions indicate whether blobs in a container
-// may be accessed publicly.
+// SetAccessPolicy - Sets the permissions for the specified container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - containerACL - The access control list for the container.
 //   - options - ContainerClientSetAccessPolicyOptions contains the optional parameters for the ContainerClient.SetAccessPolicy
@@ -1380,7 +1347,7 @@ func (client *ContainerClient) setAccessPolicyCreateRequest(ctx context.Context,
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	type wrapper struct {
 		XMLName      xml.Name             `xml:"SignedIdentifiers"`
 		ContainerACL *[]*SignedIdentifier `xml:"SignedIdentifier"`
@@ -1424,7 +1391,7 @@ func (client *ContainerClient) setAccessPolicyHandleResponse(resp *http.Response
 	return result, nil
 }
 
-// SetMetadata - operation sets one or more user-defined name-value pairs for the specified container.
+// SetMetadata - Sets user-defined metadata for the specified container.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - ContainerClientSetMetadataOptions contains the optional parameters for the ContainerClient.SetMetadata method.
 func (client *ContainerClient) SetMetadata(ctx context.Context, options *ContainerClientSetMetadataOptions) (ContainerClientSetMetadataResponse, error) {
@@ -1473,7 +1440,7 @@ func (client *ContainerClient) setMetadataCreateRequest(ctx context.Context, opt
 			}
 		}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -1509,10 +1476,10 @@ func (client *ContainerClient) setMetadataHandleResponse(resp *http.Response) (C
 	return result, nil
 }
 
-// SubmitBatch - The Batch operation allows multiple API calls to be embedded into a single HTTP request.
+// SubmitBatch - Allows multiple API calls to be embedded into a single HTTP request.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - multipartContentType - Required. The value of this header must be multipart/mixed with a batch boundary. Example header
-//     value: multipart/mixed; boundary=batch_<GUID>
+//   - multipartContentType - The value of this header must be multipart/mixed with a batch boundary. Example header value: multipart/mixed;
+//     boundary=batch_<GUID>
 //   - contentLength - The length of the request.
 //   - body - The body of the request.
 //   - options - ContainerClientSubmitBatchOptions contains the optional parameters for the ContainerClient.SubmitBatch method.
@@ -1552,7 +1519,7 @@ func (client *ContainerClient) submitBatchCreateRequest(ctx context.Context, mul
 	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultContainerClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	if err := req.SetBody(body, multipartContentType); err != nil {
 		return nil, err
 	}
