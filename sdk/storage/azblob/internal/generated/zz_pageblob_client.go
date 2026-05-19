@@ -7,32 +7,29 @@ package generated
 import (
 	"context"
 	"encoding/base64"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 )
-
-const defaultPageBlobClientVersion string = "2026-04-06"
 
 // PageBlobClient contains the methods for the PageBlob group.
 // Don't use this type directly, use a constructor function instead.
 //
-// Generated from API version 2026-04-06
+// Generated from API version 2026-06-06
 type PageBlobClient struct {
 	internal *azcore.Client
 	url      string
 }
 
-// ClearPages - The Clear Pages operation clears a range of pages from a page blob
+// ClearPages - Clears a range of pages from the specified page blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - rangeParam - Bytes of data in the specified range.
+//   - rangeParam - Specifies the range of the blob to operate on.
 //   - options - PageBlobClientClearPagesOptions contains the optional parameters for the PageBlobClient.ClearPages method.
 func (client *PageBlobClient) ClearPages(ctx context.Context, rangeParam string, options *PageBlobClientClearPagesOptions) (PageBlobClientClearPagesResponse, error) {
 	var err error
@@ -109,7 +106,7 @@ func (client *PageBlobClient) clearPagesCreateRequest(ctx context.Context, range
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
 	req.Raw().Header["x-ms-page-write"] = []string{"clear"}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -166,14 +163,11 @@ func (client *PageBlobClient) clearPagesHandleResponse(resp *http.Response) (Pag
 	return result, nil
 }
 
-// CopyIncremental - The Copy Incremental operation copies a snapshot of the source page blob to a destination page blob.
-// The snapshot is copied such that only the differential changes between the previously copied snapshot are transferred to
-// the destination. The copied snapshots are complete copies of the original snapshot and can be read or copied from as usual.
-// This API is supported since REST version 2016-05-31.
+// CopyIncremental - Copies a snapshot of the source page blob to a destination page blob. The snapshot is copied such that
+// only the differential changes between the previously copied snapshot are transferred to the destination.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - copySource - Specifies the name of the source page blob snapshot. This value is a URL of up to 2 KB in length that specifies
-//     a page blob snapshot. The value should be URL-encoded as it would appear in a request URI. The source blob must either
-//     be public or must be authenticated via a shared access signature.
+//   - copySource - Specifies the name of the source URL for the copy operation. The value should be URL-encoded as it would appear
+//     in a request URI.
 //   - options - PageBlobClientCopyIncrementalOptions contains the optional parameters for the PageBlobClient.CopyIncremental
 //     method.
 func (client *PageBlobClient) CopyIncremental(ctx context.Context, copySource string, options *PageBlobClientCopyIncrementalOptions) (PageBlobClientCopyIncrementalResponse, error) {
@@ -225,7 +219,7 @@ func (client *PageBlobClient) copyIncrementalCreateRequest(ctx context.Context, 
 	if options != nil && options.IfTags != nil {
 		req.Raw().Header["x-ms-if-tags"] = []string{*options.IfTags}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -267,10 +261,9 @@ func (client *PageBlobClient) copyIncrementalHandleResponse(resp *http.Response)
 	return result, nil
 }
 
-// Create - The Create operation creates a new page blob.
+// Create - Creates a new page blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - size - This header specifies the maximum size for the page blob, up to 1 TB. The page blob size must be aligned to a 512-byte
-//     boundary.
+//   - size - The maximum size for the page blob. Must be aligned to a 512-byte boundary.
 //   - options - PageBlobClientCreateOptions contains the optional parameters for the PageBlobClient.Create method.
 func (client *PageBlobClient) Create(ctx context.Context, size int64, options *PageBlobClientCreateOptions) (PageBlobClientCreateResponse, error) {
 	var err error
@@ -380,7 +373,7 @@ func (client *PageBlobClient) createCreateRequest(ctx context.Context, size int6
 	if options != nil && options.BlobTagsString != nil {
 		req.Raw().Header["x-ms-tags"] = []string{*options.BlobTagsString}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -439,8 +432,7 @@ func (client *PageBlobClient) createHandleResponse(resp *http.Response) (PageBlo
 	return result, nil
 }
 
-// GetPageRanges - The Get Page Ranges operation returns the list of valid page ranges for a page blob or snapshot of a page
-// blob.
+// GetPageRanges - Returns the list of valid page ranges for the specified page blob.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - PageBlobClientGetPageRangesOptions contains the optional parameters for the PageBlobClient.GetPageRanges method.
 func (client *PageBlobClient) GetPageRanges(ctx context.Context, options *PageBlobClientGetPageRangesOptions) (PageBlobClientGetPageRangesResponse, error) {
@@ -507,7 +499,7 @@ func (client *PageBlobClient) getPageRangesCreateRequest(ctx context.Context, op
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -523,9 +515,6 @@ func (client *PageBlobClient) getPageRangesHandleResponse(resp *http.Response) (
 	}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -556,8 +545,8 @@ func (client *PageBlobClient) getPageRangesHandleResponse(resp *http.Response) (
 	return result, nil
 }
 
-// GetPageRangesDiff - The Get Page Ranges Diff operation returns the list of valid page ranges for a page blob or snapshot
-// of a page blob.
+// GetPageRangesDiff - Returns the list of page ranges in the diff between the specified page blob and the specified previous
+// snapshot.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - PageBlobClientGetPageRangesDiffOptions contains the optional parameters for the PageBlobClient.GetPageRangesDiff
 //     method.
@@ -631,7 +620,7 @@ func (client *PageBlobClient) getPageRangesDiffCreateRequest(ctx context.Context
 	if options != nil && options.PrevSnapshotURL != nil {
 		req.Raw().Header["x-ms-previous-snapshot-url"] = []string{*options.PrevSnapshotURL}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -647,9 +636,6 @@ func (client *PageBlobClient) getPageRangesDiffHandleResponse(resp *http.Respons
 	}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -680,10 +666,9 @@ func (client *PageBlobClient) getPageRangesDiffHandleResponse(resp *http.Respons
 	return result, nil
 }
 
-// Resize - The Resize operation increases the size of the page blob to the specified size.
+// Resize - Changes the size of the specified page blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - size - This header specifies the maximum size for the page blob, up to 1 TB. The page blob size must be aligned to a 512-byte
-//     boundary.
+//   - size - The maximum size for the page blob. Must be aligned to a 512-byte boundary.
 //   - options - PageBlobClientResizeOptions contains the optional parameters for the PageBlobClient.Resize method.
 func (client *PageBlobClient) Resize(ctx context.Context, size int64, options *PageBlobClientResizeOptions) (PageBlobClientResizeResponse, error) {
 	var err error
@@ -749,7 +734,7 @@ func (client *PageBlobClient) resizeCreateRequest(ctx context.Context, size int6
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -792,11 +777,11 @@ func (client *PageBlobClient) resizeHandleResponse(resp *http.Response) (PageBlo
 	return result, nil
 }
 
-// UpdateSequenceNumber - The Update Sequence Number operation sets the blob's sequence number. The operation will fail if
-// the specified sequence number is less than the current sequence number of the blob.
+// UpdateSequenceNumber - Updates the sequence number of the specified page blob. The operation will fail if the specified
+// sequence number is less than the current sequence number of the blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - sequenceNumberAction - Required if the x-ms-blob-sequence-number header is set for the request. This property applies to
-//     page blobs only. This property indicates how the service should modify the blob's sequence number
+//   - sequenceNumberAction - Required if the blob sequence number is provided. This property indicates how the service should
+//     modify the blob's sequence number.
 //   - options - PageBlobClientUpdateSequenceNumberOptions contains the optional parameters for the PageBlobClient.UpdateSequenceNumber
 //     method.
 func (client *PageBlobClient) UpdateSequenceNumber(ctx context.Context, sequenceNumberAction SequenceNumberActionType, options *PageBlobClientUpdateSequenceNumberOptions) (PageBlobClientUpdateSequenceNumberResponse, error) {
@@ -854,7 +839,7 @@ func (client *PageBlobClient) updateSequenceNumberCreateRequest(ctx context.Cont
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
 	req.Raw().Header["x-ms-sequence-number-action"] = []string{string(sequenceNumberAction)}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -897,11 +882,11 @@ func (client *PageBlobClient) updateSequenceNumberHandleResponse(resp *http.Resp
 	return result, nil
 }
 
-// UploadPages - The Upload Pages operation writes a range of pages to a page blob
+// UploadPages - Writes a range of pages to the specified page blob.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - body - The body of the request.
 //   - contentLength - The length of the request.
-//   - rangeParam - Bytes of data in the specified range.
+//   - rangeParam - Specifies the range of the blob to operate on.
 //   - options - PageBlobClientUploadPagesOptions contains the optional parameters for the PageBlobClient.UploadPages method.
 func (client *PageBlobClient) UploadPages(ctx context.Context, body io.ReadSeekCloser, contentLength int64, rangeParam string, options *PageBlobClientUploadPagesOptions) (PageBlobClientUploadPagesResponse, error) {
 	var err error
@@ -990,7 +975,7 @@ func (client *PageBlobClient) uploadPagesCreateRequest(ctx context.Context, body
 	if options != nil && options.StructuredContentLength != nil {
 		req.Raw().Header["x-ms-structured-content-length"] = []string{strconv.FormatInt(*options.StructuredContentLength, 10)}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/octet-stream"}
 	if err := req.SetBody(body, "application/octet-stream"); err != nil {
 		return nil, err
@@ -1067,13 +1052,12 @@ func (client *PageBlobClient) uploadPagesHandleResponse(resp *http.Response) (Pa
 	return result, nil
 }
 
-// UploadPagesFromURL - The Upload Pages operation writes a range of pages to a page blob where the contents are read from
-// a URL.
+// UploadPagesFromURL - Writes a range of pages to the specified page blob where the contents are read from a URL.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - sourceURL - Specify a URL to the copy source.
-//   - sourceRange - Bytes of source data in the specified range.
+//   - sourceURL - Specifies the URL of the source.
+//   - sourceRange - Specifies the bytes of the source.
 //   - contentLength - The length of the request.
-//   - rangeParam - Bytes of data in the specified range.
+//   - rangeParam - Specifies the range of the blob to operate on.
 //   - options - PageBlobClientUploadPagesFromURLOptions contains the optional parameters for the PageBlobClient.UploadPagesFromURL
 //     method.
 func (client *PageBlobClient) UploadPagesFromURL(ctx context.Context, sourceURL string, sourceRange string, contentLength int64, rangeParam string, options *PageBlobClientUploadPagesFromURLOptions) (PageBlobClientUploadPagesFromURLResponse, error) {
@@ -1186,7 +1170,7 @@ func (client *PageBlobClient) uploadPagesFromURLCreateRequest(ctx context.Contex
 		req.Raw().Header["x-ms-source-if-unmodified-since"] = []string{datetime.RFC1123(*options.SourceIfUnmodifiedSince).String()}
 	}
 	req.Raw().Header["x-ms-source-range"] = []string{sourceRange}
-	req.Raw().Header["x-ms-version"] = []string{defaultPageBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 

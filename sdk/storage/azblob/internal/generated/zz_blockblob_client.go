@@ -7,38 +7,30 @@ package generated
 import (
 	"context"
 	"encoding/base64"
-	"io"
-	"net/http"
-	"strconv"
-	"strings"
-	"time"
-
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
 )
-
-const defaultBlockBlobClientVersion string = "2026-04-06"
 
 // BlockBlobClient contains the methods for the BlockBlob group.
 // Don't use this type directly, use a constructor function instead.
 //
-// Generated from API version 2026-04-06
+// Generated from API version 2026-06-06
 type BlockBlobClient struct {
 	internal *azcore.Client
 	url      string
 }
 
-// CommitBlockList - The Commit Block List operation writes a blob by specifying the list of block IDs that make up the blob.
-// In order to be written as part of a blob, a block must have been successfully written to the server in a prior Put Block
-// operation. You can call Put Block List to update a blob by uploading only those blocks that have changed, then committing
-// the new and existing blocks together. You can do this by specifying whether to commit a block from the committed block
-// list or from the uncommitted block list, or to commit the most recently uploaded version of the block, whichever list it
-// may belong to.
+// CommitBlockList - Writes to the block blob by specifying the list of block IDs that make up the blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - blocks - Blob Blocks.
+//   - blocks - Blob blocks.
 //   - options - BlockBlobClientCommitBlockListOptions contains the optional parameters for the BlockBlobClient.CommitBlockList
 //     method.
 func (client *BlockBlobClient) CommitBlockList(ctx context.Context, blocks BlockLookupList, options *BlockBlobClientCommitBlockListOptions) (BlockBlobClientCommitBlockListResponse, error) {
@@ -150,7 +142,7 @@ func (client *BlockBlobClient) commitBlockListCreateRequest(ctx context.Context,
 	if options != nil && options.BlobTagsString != nil {
 		req.Raw().Header["x-ms-tags"] = []string{*options.BlobTagsString}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/xml"}
 	if err := runtime.MarshalAsXML(req, blocks); err != nil {
 		return nil, err
@@ -220,7 +212,7 @@ func (client *BlockBlobClient) commitBlockListHandleResponse(resp *http.Response
 	return result, nil
 }
 
-// GetBlockList - The Get Block List operation retrieves the list of blocks that have been uploaded as part of a block blob.
+// GetBlockList - Retrieves the list of blocks that have been uploaded as part of the block blob.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - listType - Specifies whether to return the list of committed blocks, the list of uncommitted blocks, or both lists together.
 //   - options - BlockBlobClientGetBlockListOptions contains the optional parameters for the BlockBlobClient.GetBlockList method.
@@ -268,7 +260,7 @@ func (client *BlockBlobClient) getBlockListCreateRequest(ctx context.Context, li
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -284,9 +276,6 @@ func (client *BlockBlobClient) getBlockListHandleResponse(resp *http.Response) (
 	}
 	if val := resp.Header.Get("x-ms-client-request-id"); val != "" {
 		result.ClientRequestID = &val
-	}
-	if val := resp.Header.Get("Content-Type"); val != "" {
-		result.ContentType = &val
 	}
 	if val := resp.Header.Get("Date"); val != "" {
 		date, err := time.Parse(time.RFC1123, val)
@@ -317,9 +306,9 @@ func (client *BlockBlobClient) getBlockListHandleResponse(resp *http.Response) (
 	return result, nil
 }
 
-// Query - The Query operation enables users to select/project on blob data by providing simple query expressions.
+// Query - Queries the data of the specified blob with the provided query expressions.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - queryRequest - The query request
+//   - queryRequest - The query request.
 //   - options - BlockBlobClientQueryOptions contains the optional parameters for the BlockBlobClient.Query method.
 func (client *BlockBlobClient) Query(ctx context.Context, queryRequest QueryRequest, options *BlockBlobClientQueryOptions) (BlockBlobClientQueryResponse, error) {
 	var err error
@@ -386,7 +375,7 @@ func (client *BlockBlobClient) queryCreateRequest(ctx context.Context, queryRequ
 	if options != nil && options.LeaseID != nil {
 		req.Raw().Header["x-ms-lease-id"] = []string{*options.LeaseID}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/xml"}
 	if err := runtime.MarshalAsXML(req, queryRequest); err != nil {
 		return nil, err
@@ -545,11 +534,10 @@ func (client *BlockBlobClient) queryHandleResponse(resp *http.Response) (BlockBl
 	return result, nil
 }
 
-// StageBlock - The Stage Block operation creates a new block to be committed as part of a blob
+// StageBlock - Creates a new block of data to be committed as part of a blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - blockID - A valid Base64 string value that identifies the block. Prior to encoding, the string must be less than or equal
-//     to 64 bytes in size. For a given blob, the length of the value specified for the blockid parameter must be the same size
-//     for each block.
+//   - blockID - A Base64 value that identifies the block. Prior to encoding, the string must be less than or equal to 64 bytes
+//     in size. For a given blob, the length of the value specified for the blockid parameter must be the same size for each block.
 //   - contentLength - The length of the request.
 //   - body - The body of the request.
 //   - options - BlockBlobClientStageBlockOptions contains the optional parameters for the BlockBlobClient.StageBlock method.
@@ -615,7 +603,7 @@ func (client *BlockBlobClient) stageBlockCreateRequest(ctx context.Context, bloc
 	if options != nil && options.StructuredContentLength != nil {
 		req.Raw().Header["x-ms-structured-content-length"] = []string{strconv.FormatInt(*options.StructuredContentLength, 10)}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/octet-stream"}
 	if err := req.SetBody(body, "application/octet-stream"); err != nil {
 		return nil, err
@@ -675,14 +663,12 @@ func (client *BlockBlobClient) stageBlockHandleResponse(resp *http.Response) (Bl
 	return result, nil
 }
 
-// StageBlockFromURL - The Stage Block From URL operation creates a new block to be committed as part of a blob where the
-// contents are read from a URL.
+// StageBlockFromURL - Creates a new block of data from the specified URL to be committed as part of a blob.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - blockID - A valid Base64 string value that identifies the block. Prior to encoding, the string must be less than or equal
-//     to 64 bytes in size. For a given blob, the length of the value specified for the blockid parameter must be the same size
-//     for each block.
+//   - blockID - A Base64 value that identifies the block. Prior to encoding, the string must be less than or equal to 64 bytes
+//     in size. For a given blob, the length of the value specified for the blockid parameter must be the same size for each block.
 //   - contentLength - The length of the request.
-//   - sourceURL - Specify a URL to the copy source.
+//   - sourceURL - Specifies the URL of the source.
 //   - options - BlockBlobClientStageBlockFromURLOptions contains the optional parameters for the BlockBlobClient.StageBlockFromURL
 //     method.
 func (client *BlockBlobClient) StageBlockFromURL(ctx context.Context, blockID string, contentLength int64, sourceURL string, options *BlockBlobClientStageBlockFromURLOptions) (BlockBlobClientStageBlockFromURLResponse, error) {
@@ -772,7 +758,7 @@ func (client *BlockBlobClient) stageBlockFromURLCreateRequest(ctx context.Contex
 	if options != nil && options.SourceRange != nil {
 		req.Raw().Header["x-ms-source-range"] = []string{*options.SourceRange}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 
@@ -825,10 +811,8 @@ func (client *BlockBlobClient) stageBlockFromURLHandleResponse(resp *http.Respon
 	return result, nil
 }
 
-// Upload - The Upload Block Blob operation updates the content of an existing block blob. Updating an existing block blob
-// overwrites any existing metadata on the blob. Partial updates are not supported with Put Blob; the content of the existing
-// blob is overwritten with the content of the new blob. To perform a partial update of the content of a block blob, use the
-// Put Block List operation.
+// Upload - Uploads the content to the specified block blob. If the blob already exists, the data and any existing metadata
+// will be overwritten.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - body - The body of the request.
 //   - contentLength - The length of the request.
@@ -949,7 +933,7 @@ func (client *BlockBlobClient) uploadCreateRequest(ctx context.Context, body io.
 	if options != nil && options.BlobTagsString != nil {
 		req.Raw().Header["x-ms-tags"] = []string{*options.BlobTagsString}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	req.Raw().Header["Content-Type"] = []string{"application/octet-stream"}
 	if err := req.SetBody(body, "application/octet-stream"); err != nil {
 		return nil, err
@@ -1022,14 +1006,11 @@ func (client *BlockBlobClient) uploadHandleResponse(resp *http.Response) (BlockB
 	return result, nil
 }
 
-// UploadBlobFromURL - The Put Blob from URL operation creates a new Block Blob where the contents of the blob are read from
-// a given URL. This API is supported beginning with the 2020-04-08 version. Partial updates are not supported with Put Blob
-// from URL; the content of an existing blob is overwritten with the content of the new blob. To perform partial updates to
-// a block blob’s contents using a source URL, use the Put Block from URL API in conjunction with Put Block List.
+// UploadBlobFromURL - Uploads the content from the specified URL to the block blob. If the blob already exists, the data
+// and any existing metadata will be overwritten.
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - copySource - Specifies the name of the source page blob snapshot. This value is a URL of up to 2 KB in length that specifies
-//     a page blob snapshot. The value should be URL-encoded as it would appear in a request URI. The source blob must either
-//     be public or must be authenticated via a shared access signature.
+//   - copySource - Specifies the name of the source URL for the copy operation. The value should be URL-encoded as it would appear
+//     in a request URI.
 //   - options - BlockBlobClientUploadBlobFromURLOptions contains the optional parameters for the BlockBlobClient.UploadBlobFromURL
 //     method.
 func (client *BlockBlobClient) UploadBlobFromURL(ctx context.Context, copySource string, options *BlockBlobClientUploadBlobFromURLOptions) (BlockBlobClientUploadBlobFromURLResponse, error) {
@@ -1170,7 +1151,7 @@ func (client *BlockBlobClient) uploadBlobFromURLCreateRequest(ctx context.Contex
 	if options != nil && options.BlobTagsString != nil {
 		req.Raw().Header["x-ms-tags"] = []string{*options.BlobTagsString}
 	}
-	req.Raw().Header["x-ms-version"] = []string{defaultBlockBlobClientVersion}
+	req.Raw().Header["x-ms-version"] = []string{version20260606}
 	return req, nil
 }
 

@@ -4,43 +4,48 @@
 
 package generated
 
+const (
+	version20260606 string = "2026-06-06"
+)
+
 // AccessTier - The access tiers.
 type AccessTier string
 
 const (
-	// AccessTierArchive - The archive access tier.
+	// AccessTierArchive - The Archive access tier.
 	AccessTierArchive AccessTier = "Archive"
 	// AccessTierCold - The Cold access tier.
 	AccessTierCold AccessTier = "Cold"
-	// AccessTierCool - The cool access tier.
+	// AccessTierCool - The Cool access tier.
 	AccessTierCool AccessTier = "Cool"
-	// AccessTierHot - The hot access tier.
+	// AccessTierHot - The Hot access tier.
 	AccessTierHot AccessTier = "Hot"
-	// AccessTierP10 - The hot P10 tier.
+	// AccessTierP10 - The P10 access tier.
 	AccessTierP10 AccessTier = "P10"
-	// AccessTierP15 - The hot P15 tier.
+	// AccessTierP15 - The P15 access tier.
 	AccessTierP15 AccessTier = "P15"
-	// AccessTierP20 - The hot P20 tier.
+	// AccessTierP20 - The P20 access tier.
 	AccessTierP20 AccessTier = "P20"
-	// AccessTierP30 - The hot P30 tier.
+	// AccessTierP30 - The P30 access tier.
 	AccessTierP30 AccessTier = "P30"
-	// AccessTierP4 - The hot P4 tier.
+	// AccessTierP4 - The P4 access tier.
 	AccessTierP4 AccessTier = "P4"
-	// AccessTierP40 - The hot P40 tier.
+	// AccessTierP40 - The P40 access tier.
 	AccessTierP40 AccessTier = "P40"
-	// AccessTierP50 - The hot P50 tier.
+	// AccessTierP50 - The P50 access tier.
 	AccessTierP50 AccessTier = "P50"
-	// AccessTierP6 - The hot P6 tier.
+	// AccessTierP6 - The P6 access tier.
 	AccessTierP6 AccessTier = "P6"
-	// AccessTierP60 - The hot P60 tier.
+	// AccessTierP60 - The P60 access tier.
 	AccessTierP60 AccessTier = "P60"
-	// AccessTierP70 - The hot P70 tier.
+	// AccessTierP70 - The P70 access tier.
 	AccessTierP70 AccessTier = "P70"
-	// AccessTierP80 - The hot P80 tier.
+	// AccessTierP80 - The P80 access tier.
 	AccessTierP80 AccessTier = "P80"
 	// AccessTierPremium - The Premium access tier.
 	AccessTierPremium AccessTier = "Premium"
-	AccessTierSmart   AccessTier = "Smart"
+	// AccessTierSmart - The Smart access tier.
+	AccessTierSmart AccessTier = "Smart"
 )
 
 // PossibleAccessTierValues returns the possible values for the AccessTier const type.
@@ -70,15 +75,15 @@ func PossibleAccessTierValues() []AccessTier {
 type AccountKind string
 
 const (
-	// AccountKindBlobStorage - The storage account is a blob storage account.
+	// AccountKindBlobStorage - A blob storage account.
 	AccountKindBlobStorage AccountKind = "BlobStorage"
-	// AccountKindBlockBlobStorage - The storage account is a block blob storage account.
+	// AccountKindBlockBlobStorage - A block blob storage account.
 	AccountKindBlockBlobStorage AccountKind = "BlockBlobStorage"
-	// AccountKindFileStorage - The storage account is a file storage account.
+	// AccountKindFileStorage - A file storage account.
 	AccountKindFileStorage AccountKind = "FileStorage"
-	// AccountKindStorage - The storage account is a general-purpose account.
+	// AccountKindStorage - A general-purpose account.
 	AccountKindStorage AccountKind = "Storage"
-	// AccountKindStorageV2 - The storage account is a storage V2 account.
+	// AccountKindStorageV2 - A storage V2 account.
 	AccountKindStorageV2 AccountKind = "StorageV2"
 )
 
@@ -97,12 +102,14 @@ func PossibleAccountKindValues() []AccountKind {
 type ArchiveStatus string
 
 const (
-	// ArchiveStatusRehydratePendingToCold - The archive status is rehydrating pending to cold.
+	// ArchiveStatusRehydratePendingToCold - The archive status is rehydrating pending to Cold.
 	ArchiveStatusRehydratePendingToCold ArchiveStatus = "rehydrate-pending-to-cold"
-	// ArchiveStatusRehydratePendingToCool - The archive status is rehydrating pending to cool.
+	// ArchiveStatusRehydratePendingToCool - The archive status is rehydrating pending to Cool.
 	ArchiveStatusRehydratePendingToCool ArchiveStatus = "rehydrate-pending-to-cool"
-	// ArchiveStatusRehydratePendingToHot - The archive status is rehydrating pending to hot.
+	// ArchiveStatusRehydratePendingToHot - The archive status is rehydrating pending to Hot.
 	ArchiveStatusRehydratePendingToHot ArchiveStatus = "rehydrate-pending-to-hot"
+	// ArchiveStatusRehydratePendingToSmart - The archive status is rehydrating pending to Smart.
+	ArchiveStatusRehydratePendingToSmart ArchiveStatus = "rehydrate-pending-to-smart"
 )
 
 // PossibleArchiveStatusValues returns the possible values for the ArchiveStatus const type.
@@ -119,9 +126,9 @@ func PossibleArchiveStatusValues() []ArchiveStatus {
 type BlobCopySourceTags string
 
 const (
-	// BlobCopySourceTagsCOPY - The copy blob source tags option.
+	// BlobCopySourceTagsCOPY - The blob tags will be copied from the source.
 	BlobCopySourceTagsCOPY BlobCopySourceTags = "COPY"
-	// BlobCopySourceTagsREPLACE - The replace blob source tags option.
+	// BlobCopySourceTagsREPLACE - The blob tags will be replaced.
 	BlobCopySourceTagsREPLACE BlobCopySourceTags = "REPLACE"
 )
 
@@ -133,15 +140,15 @@ func PossibleBlobCopySourceTagsValues() []BlobCopySourceTags {
 	}
 }
 
-// BlobGeoReplicationStatus - The geo replication status.
+// BlobGeoReplicationStatus - The geo-replication status.
 type BlobGeoReplicationStatus string
 
 const (
-	// BlobGeoReplicationStatusBootstrap - The geo replication is bootstrap.
+	// BlobGeoReplicationStatusBootstrap - Geo-replication is bootstrap.
 	BlobGeoReplicationStatusBootstrap BlobGeoReplicationStatus = "bootstrap"
-	// BlobGeoReplicationStatusLive - The geo replication is live.
+	// BlobGeoReplicationStatusLive - Geo-replication is live.
 	BlobGeoReplicationStatusLive BlobGeoReplicationStatus = "live"
-	// BlobGeoReplicationStatusUnavailable - The geo replication is unavailable.
+	// BlobGeoReplicationStatusUnavailable - Geo-replication is unavailable.
 	BlobGeoReplicationStatusUnavailable BlobGeoReplicationStatus = "unavailable"
 )
 
@@ -179,11 +186,11 @@ func PossibleBlobTypeValues() []BlobType {
 type BlockListType string
 
 const (
-	// BlockListTypeAll - Both lists together.
+	// BlockListTypeAll - Both committed and uncommitted blocks.
 	BlockListTypeAll BlockListType = "all"
-	// BlockListTypeCommitted - The list of committed blocks.
+	// BlockListTypeCommitted - Committed blocks.
 	BlockListTypeCommitted BlockListType = "committed"
-	// BlockListTypeUncommitted - The list of uncommitted blocks.
+	// BlockListTypeUncommitted - Uncommitted blocks.
 	BlockListTypeUncommitted BlockListType = "uncommitted"
 )
 
@@ -200,7 +207,7 @@ func PossibleBlockListTypeValues() []BlockListType {
 type CopyStatusType string
 
 const (
-	// CopyStatusTypeAborted - The copy operation is aborted.
+	// CopyStatusTypeAborted - The copy operation was aborted.
 	CopyStatusTypeAborted CopyStatusType = "aborted"
 	// CopyStatusTypeFailed - The copy operation failed.
 	CopyStatusTypeFailed CopyStatusType = "failed"
@@ -220,13 +227,13 @@ func PossibleCopyStatusTypeValues() []CopyStatusType {
 	}
 }
 
-// DeleteSnapshotsOptionType - The delete snapshots option type.
+// DeleteSnapshotsOptionType - Specifies the delete behavior of blob snapshots.
 type DeleteSnapshotsOptionType string
 
 const (
-	// DeleteSnapshotsOptionTypeInclude - The delete snapshots include option is include.
+	// DeleteSnapshotsOptionTypeInclude - Delete the blob and snapshots.
 	DeleteSnapshotsOptionTypeInclude DeleteSnapshotsOptionType = "include"
-	// DeleteSnapshotsOptionTypeOnly - The delete snapshots include option is only.
+	// DeleteSnapshotsOptionTypeOnly - Only delete the snapshots.
 	DeleteSnapshotsOptionTypeOnly DeleteSnapshotsOptionType = "only"
 )
 
@@ -275,7 +282,7 @@ func PossibleEncryptionAlgorithmTypeValues() []EncryptionAlgorithmType {
 	}
 }
 
-// ExpiryOptions - The blob expiration options.
+// ExpiryOptions - The blob expiry options.
 type ExpiryOptions string
 
 const (
@@ -314,13 +321,13 @@ func PossibleFileShareTokenIntentValues() []FileShareTokenIntent {
 	}
 }
 
-// FilterBlobsIncludeItem - The filter blobs includes.
+// FilterBlobsIncludeItem - Specifies what type of blobs should be returned as part of the filter operation.
 type FilterBlobsIncludeItem string
 
 const (
 	// FilterBlobsIncludeItemNone - The filter includes no versions.
 	FilterBlobsIncludeItemNone FilterBlobsIncludeItem = "none"
-	// FilterBlobsIncludeItemVersions - The filter includes n versions.
+	// FilterBlobsIncludeItemVersions - The filter includes versions.
 	FilterBlobsIncludeItemVersions FilterBlobsIncludeItem = "versions"
 )
 
@@ -332,13 +339,13 @@ func PossibleFilterBlobsIncludeItemValues() []FilterBlobsIncludeItem {
 	}
 }
 
-// ImmutabilityPolicyMode - The immutability policy mode used in requests and responses.
+// ImmutabilityPolicyMode - The immutability policy mode.
 type ImmutabilityPolicyMode string
 
 const (
 	// ImmutabilityPolicyModeLocked - The immutability policy is locked.
 	ImmutabilityPolicyModeLocked ImmutabilityPolicyMode = "locked"
-	// ImmutabilityPolicyModeMutable - The immutability policy is mutable. Should never be set, only returned.
+	// ImmutabilityPolicyModeMutable - Response only. The immutability policy is mutable.
 	ImmutabilityPolicyModeMutable ImmutabilityPolicyMode = "mutable"
 	// ImmutabilityPolicyModeUnlocked - The immutability policy is unlocked.
 	ImmutabilityPolicyModeUnlocked ImmutabilityPolicyMode = "unlocked"
@@ -479,16 +486,15 @@ func PossibleListBlobsIncludeItemValues() []ListBlobsIncludeItem {
 	}
 }
 
-// ListContainersIncludeType - Include this parameter to specify that the container's metadata be returned as part of the
-// response body.
+// ListContainersIncludeType - Specifies what additional information should be returned as part of the list operation.
 type ListContainersIncludeType string
 
 const (
-	// ListContainersIncludeTypeDeleted - Include deleted
+	// ListContainersIncludeTypeDeleted - Include soft-deleted containers.
 	ListContainersIncludeTypeDeleted ListContainersIncludeType = "deleted"
-	// ListContainersIncludeTypeMetadata - Include metadata
+	// ListContainersIncludeTypeMetadata - Include metadata.
 	ListContainersIncludeTypeMetadata ListContainersIncludeType = "metadata"
-	// ListContainersIncludeTypeSystem - Include system
+	// ListContainersIncludeTypeSystem - Include system containers.
 	ListContainersIncludeTypeSystem ListContainersIncludeType = "system"
 )
 
@@ -546,7 +552,7 @@ func PossiblePremiumPageBlobAccessTierValues() []PremiumPageBlobAccessTier {
 	}
 }
 
-// PublicAccessType - The public access types.
+// PublicAccessType - The public access type.
 type PublicAccessType string
 
 const (
@@ -588,7 +594,7 @@ func PossibleQueryFormatTypeValues() []QueryFormatType {
 	}
 }
 
-// QueryRequestType - The query request, note only SQL supported
+// QueryRequestType - The query request type.
 type QueryRequestType string
 
 const (
@@ -603,8 +609,7 @@ func PossibleQueryRequestTypeValues() []QueryRequestType {
 	}
 }
 
-// RehydratePriority - If an object is in rehydrate pending state then this header is returned with priority of rehydrate.
-// Valid values are High and Standard.
+// RehydratePriority - The priority of the rehydrate operation.
 type RehydratePriority string
 
 const (
@@ -622,7 +627,7 @@ func PossibleRehydratePriorityValues() []RehydratePriority {
 	}
 }
 
-// SKUName - The SKU types
+// SKUName - The account SKU.
 type SKUName string
 
 const (
@@ -676,5 +681,366 @@ func PossibleSequenceNumberActionTypeValues() []SequenceNumberActionType {
 		SequenceNumberActionTypeIncrement,
 		SequenceNumberActionTypeMax,
 		SequenceNumberActionTypeUpdate,
+	}
+}
+
+// StorageErrorCode - Error codes returned by the Azure Blob Storage service.
+type StorageErrorCode string
+
+const (
+	// StorageErrorCodeAccountAlreadyExists - Account already exists.
+	StorageErrorCodeAccountAlreadyExists StorageErrorCode = "AccountAlreadyExists"
+	// StorageErrorCodeAccountBeingCreated - Account is being created.
+	StorageErrorCodeAccountBeingCreated StorageErrorCode = "AccountBeingCreated"
+	// StorageErrorCodeAccountIsDisabled - Account is disabled.
+	StorageErrorCodeAccountIsDisabled StorageErrorCode = "AccountIsDisabled"
+	// StorageErrorCodeAppendPositionConditionNotMet - Append position condition not met.
+	StorageErrorCodeAppendPositionConditionNotMet StorageErrorCode = "AppendPositionConditionNotMet"
+	// StorageErrorCodeAuthenticationFailed - Authentication failed.
+	StorageErrorCodeAuthenticationFailed StorageErrorCode = "AuthenticationFailed"
+	// StorageErrorCodeAuthorizationFailure - Authorization failure.
+	StorageErrorCodeAuthorizationFailure StorageErrorCode = "AuthorizationFailure"
+	// StorageErrorCodeAuthorizationPermissionMismatch - Authorization permission mismatch.
+	StorageErrorCodeAuthorizationPermissionMismatch StorageErrorCode = "AuthorizationPermissionMismatch"
+	// StorageErrorCodeAuthorizationProtocolMismatch - Authorization protocol mismatch.
+	StorageErrorCodeAuthorizationProtocolMismatch StorageErrorCode = "AuthorizationProtocolMismatch"
+	// StorageErrorCodeAuthorizationResourceTypeMismatch - Authorization resource type mismatch.
+	StorageErrorCodeAuthorizationResourceTypeMismatch StorageErrorCode = "AuthorizationResourceTypeMismatch"
+	// StorageErrorCodeAuthorizationServiceMismatch - Authorization service mismatch.
+	StorageErrorCodeAuthorizationServiceMismatch StorageErrorCode = "AuthorizationServiceMismatch"
+	// StorageErrorCodeAuthorizationSourceIPMismatch - Authorization source IP mismatch.
+	StorageErrorCodeAuthorizationSourceIPMismatch StorageErrorCode = "AuthorizationSourceIPMismatch"
+	// StorageErrorCodeBlobAccessTierNotSupportedForAccountType - Blob access tier not supported for account type.
+	StorageErrorCodeBlobAccessTierNotSupportedForAccountType StorageErrorCode = "BlobAccessTierNotSupportedForAccountType"
+	// StorageErrorCodeBlobAlreadyExists - Blob already exists.
+	StorageErrorCodeBlobAlreadyExists StorageErrorCode = "BlobAlreadyExists"
+	// StorageErrorCodeBlobArchived - Blob archived.
+	StorageErrorCodeBlobArchived StorageErrorCode = "BlobArchived"
+	// StorageErrorCodeBlobBeingRehydrated - Blob being rehydrated.
+	StorageErrorCodeBlobBeingRehydrated StorageErrorCode = "BlobBeingRehydrated"
+	// StorageErrorCodeBlobImmutableDueToPolicy - Blob is immutable due to policy.
+	StorageErrorCodeBlobImmutableDueToPolicy StorageErrorCode = "BlobImmutableDueToPolicy"
+	// StorageErrorCodeBlobNotArchived - Blob not archived.
+	StorageErrorCodeBlobNotArchived StorageErrorCode = "BlobNotArchived"
+	// StorageErrorCodeBlobNotFound - Blob not found.
+	StorageErrorCodeBlobNotFound StorageErrorCode = "BlobNotFound"
+	// StorageErrorCodeBlobOverwritten - Blob overwritten.
+	StorageErrorCodeBlobOverwritten StorageErrorCode = "BlobOverwritten"
+	// StorageErrorCodeBlobTierInadequateForContentLength - Blob tier inadequate for content length.
+	StorageErrorCodeBlobTierInadequateForContentLength StorageErrorCode = "BlobTierInadequateForContentLength"
+	// StorageErrorCodeBlobUsesCustomerSpecifiedEncryption - Blob uses customer specified encryption.
+	StorageErrorCodeBlobUsesCustomerSpecifiedEncryption StorageErrorCode = "BlobUsesCustomerSpecifiedEncryption"
+	// StorageErrorCodeBlockCountExceedsLimit - Block count exceeds limit.
+	StorageErrorCodeBlockCountExceedsLimit StorageErrorCode = "BlockCountExceedsLimit"
+	// StorageErrorCodeBlockListTooLong - Block list too long.
+	StorageErrorCodeBlockListTooLong StorageErrorCode = "BlockListTooLong"
+	// StorageErrorCodeCannotChangeToLowerTier - Cannot change to lower tier.
+	StorageErrorCodeCannotChangeToLowerTier StorageErrorCode = "CannotChangeToLowerTier"
+	// StorageErrorCodeCannotVerifyCopySource - Cannot verify copy source.
+	StorageErrorCodeCannotVerifyCopySource StorageErrorCode = "CannotVerifyCopySource"
+	// StorageErrorCodeConditionHeadersNotSupported - Condition headers not supported.
+	StorageErrorCodeConditionHeadersNotSupported StorageErrorCode = "ConditionHeadersNotSupported"
+	// StorageErrorCodeConditionNotMet - Condition not met.
+	StorageErrorCodeConditionNotMet StorageErrorCode = "ConditionNotMet"
+	// StorageErrorCodeContainerAlreadyExists - Container already exists.
+	StorageErrorCodeContainerAlreadyExists StorageErrorCode = "ContainerAlreadyExists"
+	// StorageErrorCodeContainerBeingDeleted - Container being deleted.
+	StorageErrorCodeContainerBeingDeleted StorageErrorCode = "ContainerBeingDeleted"
+	// StorageErrorCodeContainerDisabled - Container disabled.
+	StorageErrorCodeContainerDisabled StorageErrorCode = "ContainerDisabled"
+	// StorageErrorCodeContainerNotFound - Container not found.
+	StorageErrorCodeContainerNotFound StorageErrorCode = "ContainerNotFound"
+	// StorageErrorCodeContentLengthLargerThanTierLimit - Content length larger than tier limit.
+	StorageErrorCodeContentLengthLargerThanTierLimit StorageErrorCode = "ContentLengthLargerThanTierLimit"
+	// StorageErrorCodeCopyAcrossAccountsNotSupported - Copy across accounts not supported.
+	StorageErrorCodeCopyAcrossAccountsNotSupported StorageErrorCode = "CopyAcrossAccountsNotSupported"
+	// StorageErrorCodeCopyIDMismatch - Copy ID mismatch.
+	StorageErrorCodeCopyIDMismatch StorageErrorCode = "CopyIdMismatch"
+	// StorageErrorCodeEmptyMetadataKey - Empty metadata key.
+	StorageErrorCodeEmptyMetadataKey StorageErrorCode = "EmptyMetadataKey"
+	// StorageErrorCodeFeatureVersionMismatch - Feature version mismatch.
+	StorageErrorCodeFeatureVersionMismatch StorageErrorCode = "FeatureVersionMismatch"
+	// StorageErrorCodeIncrementalCopyBlobMismatch - Incremental copy blob mismatch.
+	StorageErrorCodeIncrementalCopyBlobMismatch StorageErrorCode = "IncrementalCopyBlobMismatch"
+	// StorageErrorCodeIncrementalCopyOfEarlierSnapshotNotAllowed - Incremental copy of an earlier snapshot is not allowed.
+	StorageErrorCodeIncrementalCopyOfEarlierSnapshotNotAllowed StorageErrorCode = "IncrementalCopyOfEarlierSnapshotNotAllowed"
+	// StorageErrorCodeIncrementalCopyOfEarlierVersionSnapshotNotAllowed - Incremental copy of an earlier version snapshot is
+	// not allowed.
+	StorageErrorCodeIncrementalCopyOfEarlierVersionSnapshotNotAllowed StorageErrorCode = "IncrementalCopyOfEarlierVersionSnapshotNotAllowed"
+	// StorageErrorCodeIncrementalCopySourceMustBeSnapshot - Incremental copy source must be snapshot.
+	StorageErrorCodeIncrementalCopySourceMustBeSnapshot StorageErrorCode = "IncrementalCopySourceMustBeSnapshot"
+	// StorageErrorCodeInfiniteLeaseDurationRequired - Infinite lease duration required.
+	StorageErrorCodeInfiniteLeaseDurationRequired StorageErrorCode = "InfiniteLeaseDurationRequired"
+	// StorageErrorCodeInsufficientAccountPermissions - Insufficient account permissions.
+	StorageErrorCodeInsufficientAccountPermissions StorageErrorCode = "InsufficientAccountPermissions"
+	// StorageErrorCodeInternalError - Internal error.
+	StorageErrorCodeInternalError StorageErrorCode = "InternalError"
+	// StorageErrorCodeInvalidAuthenticationInfo - Invalid authentication information.
+	StorageErrorCodeInvalidAuthenticationInfo StorageErrorCode = "InvalidAuthenticationInfo"
+	// StorageErrorCodeInvalidBlobOrBlock - Invalid blob or block.
+	StorageErrorCodeInvalidBlobOrBlock StorageErrorCode = "InvalidBlobOrBlock"
+	// StorageErrorCodeInvalidBlobTier - Invalid blob tier.
+	StorageErrorCodeInvalidBlobTier StorageErrorCode = "InvalidBlobTier"
+	// StorageErrorCodeInvalidBlobType - Invalid blob type.
+	StorageErrorCodeInvalidBlobType StorageErrorCode = "InvalidBlobType"
+	// StorageErrorCodeInvalidBlockID - Invalid block ID.
+	StorageErrorCodeInvalidBlockID StorageErrorCode = "InvalidBlockId"
+	// StorageErrorCodeInvalidBlockList - Invalid block list.
+	StorageErrorCodeInvalidBlockList StorageErrorCode = "InvalidBlockList"
+	// StorageErrorCodeInvalidHTTPVerb - Invalid HTTP verb.
+	StorageErrorCodeInvalidHTTPVerb StorageErrorCode = "InvalidHttpVerb"
+	// StorageErrorCodeInvalidHeaderValue - Invalid header value.
+	StorageErrorCodeInvalidHeaderValue StorageErrorCode = "InvalidHeaderValue"
+	// StorageErrorCodeInvalidInput - Invalid input.
+	StorageErrorCodeInvalidInput StorageErrorCode = "InvalidInput"
+	// StorageErrorCodeInvalidMD5 - Invalid MD5.
+	StorageErrorCodeInvalidMD5 StorageErrorCode = "InvalidMd5"
+	// StorageErrorCodeInvalidMetadata - Invalid metadata.
+	StorageErrorCodeInvalidMetadata StorageErrorCode = "InvalidMetadata"
+	// StorageErrorCodeInvalidOperation - Invalid operation.
+	StorageErrorCodeInvalidOperation StorageErrorCode = "InvalidOperation"
+	// StorageErrorCodeInvalidPageRange - Invalid page range.
+	StorageErrorCodeInvalidPageRange StorageErrorCode = "InvalidPageRange"
+	// StorageErrorCodeInvalidQueryParameterValue - Invalid query parameter value.
+	StorageErrorCodeInvalidQueryParameterValue StorageErrorCode = "InvalidQueryParameterValue"
+	// StorageErrorCodeInvalidRange - Invalid range.
+	StorageErrorCodeInvalidRange StorageErrorCode = "InvalidRange"
+	// StorageErrorCodeInvalidRequestURL - Invalid request URL.
+	StorageErrorCodeInvalidRequestURL StorageErrorCode = "InvalidRequestUrl"
+	// StorageErrorCodeInvalidResourceName - Invalid resource name.
+	StorageErrorCodeInvalidResourceName StorageErrorCode = "InvalidResourceName"
+	// StorageErrorCodeInvalidSourceBlobType - Invalid source blob type.
+	StorageErrorCodeInvalidSourceBlobType StorageErrorCode = "InvalidSourceBlobType"
+	// StorageErrorCodeInvalidSourceBlobURL - Invalid source blob URL.
+	StorageErrorCodeInvalidSourceBlobURL StorageErrorCode = "InvalidSourceBlobUrl"
+	// StorageErrorCodeInvalidURI - Invalid URI.
+	StorageErrorCodeInvalidURI StorageErrorCode = "InvalidUri"
+	// StorageErrorCodeInvalidVersionForPageBlobOperation - Invalid version for page blob operation.
+	StorageErrorCodeInvalidVersionForPageBlobOperation StorageErrorCode = "InvalidVersionForPageBlobOperation"
+	// StorageErrorCodeInvalidXMLDocument - Invalid XML document.
+	StorageErrorCodeInvalidXMLDocument StorageErrorCode = "InvalidXmlDocument"
+	// StorageErrorCodeInvalidXMLNodeValue - Invalid XML node value.
+	StorageErrorCodeInvalidXMLNodeValue StorageErrorCode = "InvalidXmlNodeValue"
+	// StorageErrorCodeLeaseAlreadyBroken - Lease already broken.
+	StorageErrorCodeLeaseAlreadyBroken StorageErrorCode = "LeaseAlreadyBroken"
+	// StorageErrorCodeLeaseAlreadyPresent - Lease already present.
+	StorageErrorCodeLeaseAlreadyPresent StorageErrorCode = "LeaseAlreadyPresent"
+	// StorageErrorCodeLeaseIDMismatchWithBlobOperation - Lease ID mismatch with blob operation.
+	StorageErrorCodeLeaseIDMismatchWithBlobOperation StorageErrorCode = "LeaseIdMismatchWithBlobOperation"
+	// StorageErrorCodeLeaseIDMismatchWithContainerOperation - Lease ID mismatch with container operation.
+	StorageErrorCodeLeaseIDMismatchWithContainerOperation StorageErrorCode = "LeaseIdMismatchWithContainerOperation"
+	// StorageErrorCodeLeaseIDMismatchWithLeaseOperation - Lease ID mismatch with lease operation.
+	StorageErrorCodeLeaseIDMismatchWithLeaseOperation StorageErrorCode = "LeaseIdMismatchWithLeaseOperation"
+	// StorageErrorCodeLeaseIDMissing - Lease ID missing.
+	StorageErrorCodeLeaseIDMissing StorageErrorCode = "LeaseIdMissing"
+	// StorageErrorCodeLeaseIsBreakingAndCannotBeAcquired - Lease is breaking and cannot be acquired.
+	StorageErrorCodeLeaseIsBreakingAndCannotBeAcquired StorageErrorCode = "LeaseIsBreakingAndCannotBeAcquired"
+	// StorageErrorCodeLeaseIsBreakingAndCannotBeChanged - Lease is breaking and cannot be changed.
+	StorageErrorCodeLeaseIsBreakingAndCannotBeChanged StorageErrorCode = "LeaseIsBreakingAndCannotBeChanged"
+	// StorageErrorCodeLeaseIsBrokenAndCannotBeRenewed - Lease is broken and cannot be renewed.
+	StorageErrorCodeLeaseIsBrokenAndCannotBeRenewed StorageErrorCode = "LeaseIsBrokenAndCannotBeRenewed"
+	// StorageErrorCodeLeaseLost - Lease lost.
+	StorageErrorCodeLeaseLost StorageErrorCode = "LeaseLost"
+	// StorageErrorCodeLeaseNotPresentWithBlobOperation - Lease not present with blob operation.
+	StorageErrorCodeLeaseNotPresentWithBlobOperation StorageErrorCode = "LeaseNotPresentWithBlobOperation"
+	// StorageErrorCodeLeaseNotPresentWithContainerOperation - Lease not present with container operation.
+	StorageErrorCodeLeaseNotPresentWithContainerOperation StorageErrorCode = "LeaseNotPresentWithContainerOperation"
+	// StorageErrorCodeLeaseNotPresentWithLeaseOperation - Lease not present with lease operation.
+	StorageErrorCodeLeaseNotPresentWithLeaseOperation StorageErrorCode = "LeaseNotPresentWithLeaseOperation"
+	// StorageErrorCodeMD5Mismatch - MD5 mismatch.
+	StorageErrorCodeMD5Mismatch StorageErrorCode = "Md5Mismatch"
+	// StorageErrorCodeMaxBlobSizeConditionNotMet - Maximum blob size condition not met.
+	StorageErrorCodeMaxBlobSizeConditionNotMet StorageErrorCode = "MaxBlobSizeConditionNotMet"
+	// StorageErrorCodeMetadataTooLarge - Metadata too large.
+	StorageErrorCodeMetadataTooLarge StorageErrorCode = "MetadataTooLarge"
+	// StorageErrorCodeMissingContentLengthHeader - Missing content length header.
+	StorageErrorCodeMissingContentLengthHeader StorageErrorCode = "MissingContentLengthHeader"
+	// StorageErrorCodeMissingRequiredHeader - Missing required header.
+	StorageErrorCodeMissingRequiredHeader StorageErrorCode = "MissingRequiredHeader"
+	// StorageErrorCodeMissingRequiredQueryParameter - Missing required query parameter.
+	StorageErrorCodeMissingRequiredQueryParameter StorageErrorCode = "MissingRequiredQueryParameter"
+	// StorageErrorCodeMissingRequiredXMLNode - Missing required XML node.
+	StorageErrorCodeMissingRequiredXMLNode StorageErrorCode = "MissingRequiredXmlNode"
+	// StorageErrorCodeMultipleConditionHeadersNotSupported - Multiple condition headers not supported.
+	StorageErrorCodeMultipleConditionHeadersNotSupported StorageErrorCode = "MultipleConditionHeadersNotSupported"
+	// StorageErrorCodeNoAuthenticationInformation - No authentication information.
+	StorageErrorCodeNoAuthenticationInformation StorageErrorCode = "NoAuthenticationInformation"
+	// StorageErrorCodeNoPendingCopyOperation - No pending copy operation.
+	StorageErrorCodeNoPendingCopyOperation StorageErrorCode = "NoPendingCopyOperation"
+	// StorageErrorCodeOperationNotAllowedOnIncrementalCopyBlob - Operation not allowed on incremental copy blob.
+	StorageErrorCodeOperationNotAllowedOnIncrementalCopyBlob StorageErrorCode = "OperationNotAllowedOnIncrementalCopyBlob"
+	// StorageErrorCodeOperationTimedOut - Operation timed out.
+	StorageErrorCodeOperationTimedOut StorageErrorCode = "OperationTimedOut"
+	// StorageErrorCodeOutOfRangeInput - Out of range input.
+	StorageErrorCodeOutOfRangeInput StorageErrorCode = "OutOfRangeInput"
+	// StorageErrorCodeOutOfRangeQueryParameterValue - Out of range query parameter value.
+	StorageErrorCodeOutOfRangeQueryParameterValue StorageErrorCode = "OutOfRangeQueryParameterValue"
+	// StorageErrorCodePendingCopyOperation - Pending copy operation.
+	StorageErrorCodePendingCopyOperation StorageErrorCode = "PendingCopyOperation"
+	// StorageErrorCodePreviousSnapshotCannotBeNewer - Previous snapshot cannot be newer.
+	StorageErrorCodePreviousSnapshotCannotBeNewer StorageErrorCode = "PreviousSnapshotCannotBeNewer"
+	// StorageErrorCodePreviousSnapshotNotFound - Previous snapshot not found.
+	StorageErrorCodePreviousSnapshotNotFound StorageErrorCode = "PreviousSnapshotNotFound"
+	// StorageErrorCodePreviousSnapshotOperationNotSupported - Previous snapshot operation not supported.
+	StorageErrorCodePreviousSnapshotOperationNotSupported StorageErrorCode = "PreviousSnapshotOperationNotSupported"
+	// StorageErrorCodeRequestBodyTooLarge - Request body too large.
+	StorageErrorCodeRequestBodyTooLarge StorageErrorCode = "RequestBodyTooLarge"
+	// StorageErrorCodeRequestURLFailedToParse - Request URL failed to parse.
+	StorageErrorCodeRequestURLFailedToParse StorageErrorCode = "RequestUrlFailedToParse"
+	// StorageErrorCodeResourceAlreadyExists - Resource already exists.
+	StorageErrorCodeResourceAlreadyExists StorageErrorCode = "ResourceAlreadyExists"
+	// StorageErrorCodeResourceNotFound - Resource not found.
+	StorageErrorCodeResourceNotFound StorageErrorCode = "ResourceNotFound"
+	// StorageErrorCodeResourceTypeMismatch - Resource type mismatch.
+	StorageErrorCodeResourceTypeMismatch StorageErrorCode = "ResourceTypeMismatch"
+	// StorageErrorCodeSequenceNumberConditionNotMet - Sequence number condition not met.
+	StorageErrorCodeSequenceNumberConditionNotMet StorageErrorCode = "SequenceNumberConditionNotMet"
+	// StorageErrorCodeSequenceNumberIncrementTooLarge - Sequence number increment too large.
+	StorageErrorCodeSequenceNumberIncrementTooLarge StorageErrorCode = "SequenceNumberIncrementTooLarge"
+	// StorageErrorCodeServerBusy - Server busy.
+	StorageErrorCodeServerBusy StorageErrorCode = "ServerBusy"
+	// StorageErrorCodeSnapshotCountExceeded - Snapshot count exceeded.
+	StorageErrorCodeSnapshotCountExceeded StorageErrorCode = "SnapshotCountExceeded"
+	// StorageErrorCodeSnapshotOperationRateExceeded - Snapshot operation rate exceeded.
+	StorageErrorCodeSnapshotOperationRateExceeded StorageErrorCode = "SnapshotOperationRateExceeded"
+	// StorageErrorCodeSnapshotsPresent - Snapshots present.
+	StorageErrorCodeSnapshotsPresent StorageErrorCode = "SnapshotsPresent"
+	// StorageErrorCodeSourceConditionNotMet - Source condition not met.
+	StorageErrorCodeSourceConditionNotMet StorageErrorCode = "SourceConditionNotMet"
+	// StorageErrorCodeSystemInUse - System in use.
+	StorageErrorCodeSystemInUse StorageErrorCode = "SystemInUse"
+	// StorageErrorCodeTargetConditionNotMet - Target condition not met.
+	StorageErrorCodeTargetConditionNotMet StorageErrorCode = "TargetConditionNotMet"
+	// StorageErrorCodeUnauthorizedBlobOverwrite - Unauthorized blob overwrite.
+	StorageErrorCodeUnauthorizedBlobOverwrite StorageErrorCode = "UnauthorizedBlobOverwrite"
+	// StorageErrorCodeUnsupportedHTTPVerb - Unsupported HTTP verb.
+	StorageErrorCodeUnsupportedHTTPVerb StorageErrorCode = "UnsupportedHttpVerb"
+	// StorageErrorCodeUnsupportedHeader - Unsupported header.
+	StorageErrorCodeUnsupportedHeader StorageErrorCode = "UnsupportedHeader"
+	// StorageErrorCodeUnsupportedQueryParameter - Unsupported query parameter.
+	StorageErrorCodeUnsupportedQueryParameter StorageErrorCode = "UnsupportedQueryParameter"
+	// StorageErrorCodeUnsupportedXMLNode - Unsupported XML node.
+	StorageErrorCodeUnsupportedXMLNode StorageErrorCode = "UnsupportedXmlNode"
+)
+
+// PossibleStorageErrorCodeValues returns the possible values for the StorageErrorCode const type.
+func PossibleStorageErrorCodeValues() []StorageErrorCode {
+	return []StorageErrorCode{
+		StorageErrorCodeAccountAlreadyExists,
+		StorageErrorCodeAccountBeingCreated,
+		StorageErrorCodeAccountIsDisabled,
+		StorageErrorCodeAppendPositionConditionNotMet,
+		StorageErrorCodeAuthenticationFailed,
+		StorageErrorCodeAuthorizationFailure,
+		StorageErrorCodeAuthorizationPermissionMismatch,
+		StorageErrorCodeAuthorizationProtocolMismatch,
+		StorageErrorCodeAuthorizationResourceTypeMismatch,
+		StorageErrorCodeAuthorizationServiceMismatch,
+		StorageErrorCodeAuthorizationSourceIPMismatch,
+		StorageErrorCodeBlobAccessTierNotSupportedForAccountType,
+		StorageErrorCodeBlobAlreadyExists,
+		StorageErrorCodeBlobArchived,
+		StorageErrorCodeBlobBeingRehydrated,
+		StorageErrorCodeBlobImmutableDueToPolicy,
+		StorageErrorCodeBlobNotArchived,
+		StorageErrorCodeBlobNotFound,
+		StorageErrorCodeBlobOverwritten,
+		StorageErrorCodeBlobTierInadequateForContentLength,
+		StorageErrorCodeBlobUsesCustomerSpecifiedEncryption,
+		StorageErrorCodeBlockCountExceedsLimit,
+		StorageErrorCodeBlockListTooLong,
+		StorageErrorCodeCannotChangeToLowerTier,
+		StorageErrorCodeCannotVerifyCopySource,
+		StorageErrorCodeConditionHeadersNotSupported,
+		StorageErrorCodeConditionNotMet,
+		StorageErrorCodeContainerAlreadyExists,
+		StorageErrorCodeContainerBeingDeleted,
+		StorageErrorCodeContainerDisabled,
+		StorageErrorCodeContainerNotFound,
+		StorageErrorCodeContentLengthLargerThanTierLimit,
+		StorageErrorCodeCopyAcrossAccountsNotSupported,
+		StorageErrorCodeCopyIDMismatch,
+		StorageErrorCodeEmptyMetadataKey,
+		StorageErrorCodeFeatureVersionMismatch,
+		StorageErrorCodeIncrementalCopyBlobMismatch,
+		StorageErrorCodeIncrementalCopyOfEarlierSnapshotNotAllowed,
+		StorageErrorCodeIncrementalCopyOfEarlierVersionSnapshotNotAllowed,
+		StorageErrorCodeIncrementalCopySourceMustBeSnapshot,
+		StorageErrorCodeInfiniteLeaseDurationRequired,
+		StorageErrorCodeInsufficientAccountPermissions,
+		StorageErrorCodeInternalError,
+		StorageErrorCodeInvalidAuthenticationInfo,
+		StorageErrorCodeInvalidBlobOrBlock,
+		StorageErrorCodeInvalidBlobTier,
+		StorageErrorCodeInvalidBlobType,
+		StorageErrorCodeInvalidBlockID,
+		StorageErrorCodeInvalidBlockList,
+		StorageErrorCodeInvalidHTTPVerb,
+		StorageErrorCodeInvalidHeaderValue,
+		StorageErrorCodeInvalidInput,
+		StorageErrorCodeInvalidMD5,
+		StorageErrorCodeInvalidMetadata,
+		StorageErrorCodeInvalidOperation,
+		StorageErrorCodeInvalidPageRange,
+		StorageErrorCodeInvalidQueryParameterValue,
+		StorageErrorCodeInvalidRange,
+		StorageErrorCodeInvalidRequestURL,
+		StorageErrorCodeInvalidResourceName,
+		StorageErrorCodeInvalidSourceBlobType,
+		StorageErrorCodeInvalidSourceBlobURL,
+		StorageErrorCodeInvalidURI,
+		StorageErrorCodeInvalidVersionForPageBlobOperation,
+		StorageErrorCodeInvalidXMLDocument,
+		StorageErrorCodeInvalidXMLNodeValue,
+		StorageErrorCodeLeaseAlreadyBroken,
+		StorageErrorCodeLeaseAlreadyPresent,
+		StorageErrorCodeLeaseIDMismatchWithBlobOperation,
+		StorageErrorCodeLeaseIDMismatchWithContainerOperation,
+		StorageErrorCodeLeaseIDMismatchWithLeaseOperation,
+		StorageErrorCodeLeaseIDMissing,
+		StorageErrorCodeLeaseIsBreakingAndCannotBeAcquired,
+		StorageErrorCodeLeaseIsBreakingAndCannotBeChanged,
+		StorageErrorCodeLeaseIsBrokenAndCannotBeRenewed,
+		StorageErrorCodeLeaseLost,
+		StorageErrorCodeLeaseNotPresentWithBlobOperation,
+		StorageErrorCodeLeaseNotPresentWithContainerOperation,
+		StorageErrorCodeLeaseNotPresentWithLeaseOperation,
+		StorageErrorCodeMD5Mismatch,
+		StorageErrorCodeMaxBlobSizeConditionNotMet,
+		StorageErrorCodeMetadataTooLarge,
+		StorageErrorCodeMissingContentLengthHeader,
+		StorageErrorCodeMissingRequiredHeader,
+		StorageErrorCodeMissingRequiredQueryParameter,
+		StorageErrorCodeMissingRequiredXMLNode,
+		StorageErrorCodeMultipleConditionHeadersNotSupported,
+		StorageErrorCodeNoAuthenticationInformation,
+		StorageErrorCodeNoPendingCopyOperation,
+		StorageErrorCodeOperationNotAllowedOnIncrementalCopyBlob,
+		StorageErrorCodeOperationTimedOut,
+		StorageErrorCodeOutOfRangeInput,
+		StorageErrorCodeOutOfRangeQueryParameterValue,
+		StorageErrorCodePendingCopyOperation,
+		StorageErrorCodePreviousSnapshotCannotBeNewer,
+		StorageErrorCodePreviousSnapshotNotFound,
+		StorageErrorCodePreviousSnapshotOperationNotSupported,
+		StorageErrorCodeRequestBodyTooLarge,
+		StorageErrorCodeRequestURLFailedToParse,
+		StorageErrorCodeResourceAlreadyExists,
+		StorageErrorCodeResourceNotFound,
+		StorageErrorCodeResourceTypeMismatch,
+		StorageErrorCodeSequenceNumberConditionNotMet,
+		StorageErrorCodeSequenceNumberIncrementTooLarge,
+		StorageErrorCodeServerBusy,
+		StorageErrorCodeSnapshotCountExceeded,
+		StorageErrorCodeSnapshotOperationRateExceeded,
+		StorageErrorCodeSnapshotsPresent,
+		StorageErrorCodeSourceConditionNotMet,
+		StorageErrorCodeSystemInUse,
+		StorageErrorCodeTargetConditionNotMet,
+		StorageErrorCodeUnauthorizedBlobOverwrite,
+		StorageErrorCodeUnsupportedHTTPVerb,
+		StorageErrorCodeUnsupportedHeader,
+		StorageErrorCodeUnsupportedQueryParameter,
+		StorageErrorCodeUnsupportedXMLNode,
 	}
 }

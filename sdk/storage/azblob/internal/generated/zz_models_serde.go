@@ -92,6 +92,7 @@ func (b BlobFlatListSegment) MarshalXML(enc *xml.Encoder, start xml.StartElement
 
 // MarshalXML implements the xml.Marshaller interface for type BlobHierarchyListSegment.
 func (b BlobHierarchyListSegment) MarshalXML(enc *xml.Encoder, start xml.StartElement) error {
+	start.Name.Local = "BlobHierarchyList"
 	type alias BlobHierarchyListSegment
 	aux := &struct {
 		*alias
