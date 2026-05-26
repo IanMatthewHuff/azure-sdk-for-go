@@ -80,9 +80,9 @@ type DownloadStreamOptions struct {
 	CPKScopeInfo     *CPKScopeInfo
 }
 
-func (o *DownloadStreamOptions) format() (*generated.BlobClientDownloadOptions, *generated.LeaseAccessConditions, *generated.CPKInfo, *generated.ModifiedAccessConditions) {
+func (o *DownloadStreamOptions) format() *generated.BlobClientDownloadOptions {
 	if o == nil {
-		return nil, nil, nil, nil
+		return nil
 	}
 
 	var smHeader *string
@@ -92,14 +92,31 @@ func (o *DownloadStreamOptions) format() (*generated.BlobClientDownloadOptions, 
 		}
 	}
 
-	basics := generated.BlobClientDownloadOptions{
+	// Note: no mapping for o.CPKScopeInfo
+
+	opts := &generated.BlobClientDownloadOptions{
 		RangeGetContentMD5: o.RangeGetContentMD5,
 		Range:              exported.FormatHTTPRange(o.Range),
 		StructuredBodyType: smHeader,
 	}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
+	if o.CPKInfo != nil {
+		opts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm
+		opts.EncryptionKey = o.CPKInfo.EncryptionKey
+		opts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256
+	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return &basics, leaseAccessConditions, o.CPKInfo, modifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -245,26 +262,32 @@ type DeleteOptions struct {
 	AccessTierConditions *AccessTierConditions
 }
 
-func (o *DeleteOptions) format() (*generated.BlobClientDeleteOptions, *generated.LeaseAccessConditions, *generated.ModifiedAccessConditions) {
+func (o *DeleteOptions) format() *generated.BlobClientDeleteOptions {
 	if o == nil {
-		return nil, nil, nil
+		return nil
 	}
 
-	basics := generated.BlobClientDeleteOptions{
+	opts := &generated.BlobClientDeleteOptions{
 		DeleteSnapshots: o.DeleteSnapshots,
-		DeleteType:      o.BlobDeleteType, // None by default
+		BlobDeleteType:  o.BlobDeleteType, // None by default
 	}
-
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
 	if o.AccessTierConditions != nil {
-		basics.AccessTierIfModifiedSince = o.AccessTierConditions.IfModifiedSince
-		basics.AccessTierIfUnmodifiedSince = o.AccessTierConditions.IfUnmodifiedSince
+		opts.AccessTierIfModifiedSince = o.AccessTierConditions.IfModifiedSince
+		opts.AccessTierIfUnmodifiedSince = o.AccessTierConditions.IfUnmodifiedSince
 	}
 
-	if o.AccessConditions == nil {
-		return &basics, nil, nil
-	}
-
-	return &basics, o.AccessConditions.LeaseAccessConditions, o.AccessConditions.ModifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -285,16 +308,26 @@ type SetTierOptions struct {
 	// Optional: Indicates the priority with which to rehydrate an archived blob.
 	RehydratePriority *RehydratePriority
 
+	// Note that only ModifiedAccessConditions.IfTags is supported for this operation.
 	AccessConditions *AccessConditions
 }
 
-func (o *SetTierOptions) format() (*generated.BlobClientSetTierOptions, *generated.LeaseAccessConditions, *generated.ModifiedAccessConditions) {
+func (o *SetTierOptions) format() *generated.BlobClientSetTierOptions {
 	if o == nil {
-		return nil, nil, nil
+		return nil
 	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return &generated.BlobClientSetTierOptions{RehydratePriority: o.RehydratePriority}, leaseAccessConditions, modifiedAccessConditions
+	// NOTE: per https://learn.microsoft.com/rest/api/storageservices/specifying-conditional-headers-for-blob-service-operations
+	// only x-ms-if-tags is the supported conditional access header
+
+	opts := &generated.BlobClientSetTierOptions{
+		RehydratePriority: o.RehydratePriority,
+	}
+	if o.AccessConditions != nil && o.AccessConditions.LeaseAccessConditions != nil {
+		opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+	}
+
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -305,14 +338,30 @@ type GetPropertiesOptions struct {
 	CPKInfo          *CPKInfo
 }
 
-func (o *GetPropertiesOptions) format() (*generated.BlobClientGetPropertiesOptions,
-	*generated.LeaseAccessConditions, *generated.CPKInfo, *generated.ModifiedAccessConditions) {
+func (o *GetPropertiesOptions) format() *generated.BlobClientGetPropertiesOptions {
 	if o == nil {
-		return nil, nil, nil, nil
+		return nil
 	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return nil, leaseAccessConditions, o.CPKInfo, modifiedAccessConditions
+	opts := &generated.BlobClientGetPropertiesOptions{}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
+	if o.CPKInfo != nil {
+		opts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm
+		opts.EncryptionKey = o.CPKInfo.EncryptionKey
+		opts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256
+	}
+
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -322,13 +371,31 @@ type SetHTTPHeadersOptions struct {
 	AccessConditions *AccessConditions
 }
 
-func (o *SetHTTPHeadersOptions) format() (*generated.BlobClientSetHTTPHeadersOptions, *generated.LeaseAccessConditions, *generated.ModifiedAccessConditions) {
+func (o *SetHTTPHeadersOptions) format(httpHeaders HTTPHeaders) *generated.BlobClientSetHTTPHeadersOptions {
+	opts := &generated.BlobClientSetHTTPHeadersOptions{
+		BlobCacheControl:       httpHeaders.BlobCacheControl,
+		BlobContentDisposition: httpHeaders.BlobContentDisposition,
+		BlobContentEncoding:    httpHeaders.BlobContentEncoding,
+		BlobContentLanguage:    httpHeaders.BlobContentLanguage,
+		BlobContentMD5:         httpHeaders.BlobContentMD5,
+		BlobContentType:        httpHeaders.BlobContentType,
+	}
 	if o == nil {
-		return nil, nil, nil
+		return opts
+	}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
 	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return nil, leaseAccessConditions, modifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -340,14 +407,32 @@ type SetMetadataOptions struct {
 	CPKScopeInfo     *CPKScopeInfo
 }
 
-func (o *SetMetadataOptions) format() (*generated.LeaseAccessConditions, *CPKInfo,
-	*CPKScopeInfo, *ModifiedAccessConditions) {
+func (o *SetMetadataOptions) format(metadata map[string]*string) *generated.BlobClientSetMetadataOptions {
+	opts := &generated.BlobClientSetMetadataOptions{Metadata: metadata}
 	if o == nil {
-		return nil, nil, nil, nil
+		return opts
+	}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
+	if o.CPKInfo != nil {
+		opts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm
+		opts.EncryptionKey = o.CPKInfo.EncryptionKey
+		opts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256
+	}
+	if o.CPKScopeInfo != nil {
+		opts.EncryptionScope = o.CPKScopeInfo.EncryptionScope
 	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return leaseAccessConditions, o.CPKInfo, o.CPKScopeInfo, modifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -360,17 +445,33 @@ type CreateSnapshotOptions struct {
 	CPKScopeInfo     *CPKScopeInfo
 }
 
-func (o *CreateSnapshotOptions) format() (*generated.BlobClientCreateSnapshotOptions, *generated.CPKInfo,
-	*generated.CPKScopeInfo, *generated.ModifiedAccessConditions, *generated.LeaseAccessConditions) {
+func (o *CreateSnapshotOptions) format() *generated.BlobClientCreateSnapshotOptions {
 	if o == nil {
-		return nil, nil, nil, nil, nil
+		return nil
 	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
+	opts := &generated.BlobClientCreateSnapshotOptions{Metadata: o.Metadata}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
+	if o.CPKInfo != nil {
+		opts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm
+		opts.EncryptionKey = o.CPKInfo.EncryptionKey
+		opts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256
+	}
+	if o.CPKScopeInfo != nil {
+		opts.EncryptionScope = o.CPKScopeInfo.EncryptionScope
+	}
 
-	return &generated.BlobClientCreateSnapshotOptions{
-		Metadata: o.Metadata,
-	}, o.CPKInfo, o.CPKScopeInfo, modifiedAccessConditions, leaseAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -403,25 +504,39 @@ type StartCopyFromURLOptions struct {
 	AccessConditions *AccessConditions
 }
 
-func (o *StartCopyFromURLOptions) format() (*generated.BlobClientStartCopyFromURLOptions,
-	*generated.SourceModifiedAccessConditions, *generated.ModifiedAccessConditions, *generated.LeaseAccessConditions) {
+func (o *StartCopyFromURLOptions) format() *generated.BlobClientStartCopyFromURLOptions {
 	if o == nil {
-		return nil, nil, nil, nil
+		return nil
 	}
-
-	basics := generated.BlobClientStartCopyFromURLOptions{
+	opts := &generated.BlobClientStartCopyFromURLOptions{
 		BlobTagsString:           shared.SerializeBlobTagsToStrPtr(o.BlobTags),
 		Metadata:                 o.Metadata,
 		RehydratePriority:        o.RehydratePriority,
 		SealBlob:                 o.SealBlob,
 		Tier:                     o.Tier,
-		ImmutabilityPolicyExpiry: o.ImmutabilityPolicyExpiry,
+		ImmutabilityPolicyExpiry: shared.ConvertToGMT(o.ImmutabilityPolicyExpiry),
 		ImmutabilityPolicyMode:   o.ImmutabilityPolicyMode,
 		LegalHold:                o.LegalHold,
 	}
+	if o.SourceModifiedAccessConditions != nil {
+		opts.SourceIfMatch = o.SourceModifiedAccessConditions.SourceIfMatch
+		opts.SourceIfModifiedSince = shared.ConvertToGMT(o.SourceModifiedAccessConditions.SourceIfModifiedSince)
+		opts.SourceIfNoneMatch = o.SourceModifiedAccessConditions.SourceIfNoneMatch
+		opts.SourceIfUnmodifiedSince = shared.ConvertToGMT(o.SourceModifiedAccessConditions.SourceIfUnmodifiedSince)
+	}
+	if o.AccessConditions != nil {
+		if o.AccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.AccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	return &basics, o.SourceModifiedAccessConditions, modifiedAccessConditions, leaseAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -431,11 +546,17 @@ type AbortCopyFromURLOptions struct {
 	LeaseAccessConditions *LeaseAccessConditions
 }
 
-func (o *AbortCopyFromURLOptions) format() (*generated.BlobClientAbortCopyFromURLOptions, *generated.LeaseAccessConditions) {
+func (o *AbortCopyFromURLOptions) format() *generated.BlobClientAbortCopyFromURLOptions {
 	if o == nil {
-		return nil, nil
+		return nil
 	}
-	return nil, o.LeaseAccessConditions
+
+	opts := &generated.BlobClientAbortCopyFromURLOptions{}
+	if o.LeaseAccessConditions != nil {
+		opts.LeaseID = o.LeaseAccessConditions.LeaseID
+	}
+
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -455,20 +576,28 @@ type SetTagsOptions struct {
 	BlobModifiedAccessConditions *BlobModifiedAccessConditions
 }
 
-func (o *SetTagsOptions) format() (*generated.BlobClientSetTagsOptions, *ModifiedAccessConditions, *generated.LeaseAccessConditions, *generated.BlobModifiedAccessConditions) {
+func (o *SetTagsOptions) format() *generated.BlobClientSetTagsOptions {
 	if o == nil {
-		return nil, nil, nil, nil
+		return nil
 	}
 
-	options := &generated.BlobClientSetTagsOptions{
+	// Notes: no mapping for o.AccessConditions.ModifiedAccessConditions
+	opts := &generated.BlobClientSetTagsOptions{
 		TransactionalContentMD5:   o.TransactionalContentMD5,
 		TransactionalContentCRC64: o.TransactionalContentCRC64,
 		VersionID:                 o.VersionID,
 	}
+	if o.AccessConditions != nil && o.AccessConditions.LeaseAccessConditions != nil {
+		opts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID
+	}
+	if o.BlobModifiedAccessConditions != nil {
+		opts.IfMatch = o.BlobModifiedAccessConditions.IfMatch
+		opts.IfModifiedSince = shared.ConvertToGMT(o.BlobModifiedAccessConditions.IfModifiedSince)
+		opts.IfNoneMatch = o.BlobModifiedAccessConditions.IfNoneMatch
+		opts.IfUnmodifiedSince = shared.ConvertToGMT(o.BlobModifiedAccessConditions.IfUnmodifiedSince)
+	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.AccessConditions)
-	blobModifiedAccessConditions := exported.FormatBlobModifiedAccessConditions(o.BlobModifiedAccessConditions)
-	return options, modifiedAccessConditions, leaseAccessConditions, blobModifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -486,19 +615,28 @@ type GetTagsOptions struct {
 	BlobModifiedAccessConditions *BlobModifiedAccessConditions
 }
 
-func (o *GetTagsOptions) format() (*generated.BlobClientGetTagsOptions, *generated.ModifiedAccessConditions, *generated.LeaseAccessConditions, *generated.BlobModifiedAccessConditions) {
+func (o *GetTagsOptions) format() *generated.BlobClientGetTagsOptions {
 	if o == nil {
-		return nil, nil, nil, nil
+		return nil
 	}
-
-	options := &generated.BlobClientGetTagsOptions{
+	// Notes: no mapping for o.BlobModifiedAccessConditions
+	opts := &generated.BlobClientGetTagsOptions{
 		Snapshot:  o.Snapshot,
 		VersionID: o.VersionID,
 	}
+	if o.BlobAccessConditions != nil {
+		if o.BlobAccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.BlobAccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.BlobAccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.BlobAccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.BlobAccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.BlobAccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.BlobAccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.BlobAccessConditions)
-	blobModifiedAccessConditions := exported.FormatBlobModifiedAccessConditions(o.BlobModifiedAccessConditions)
-	return options, modifiedAccessConditions, leaseAccessConditions, blobModifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -511,20 +649,18 @@ type SetImmutabilityPolicyOptions struct {
 	ModifiedAccessConditions *ModifiedAccessConditions
 }
 
-func (o *SetImmutabilityPolicyOptions) format() (*generated.BlobClientSetImmutabilityPolicyOptions, *ModifiedAccessConditions) {
+func (o *SetImmutabilityPolicyOptions) format() *generated.BlobClientSetImmutabilityPolicyOptions {
 	if o == nil {
-		return &generated.BlobClientSetImmutabilityPolicyOptions{}, nil
+		return nil
 	}
-	ac := &exported.BlobAccessConditions{
-		ModifiedAccessConditions: o.ModifiedAccessConditions,
-	}
-	_, modifiedAccessConditions := exported.FormatBlobAccessConditions(ac)
+	// Notes: no mapping for most of o.ModifiedAccessConditions
 
-	options := &generated.BlobClientSetImmutabilityPolicyOptions{
-		ImmutabilityPolicyMode: o.Mode,
+	opts := &generated.BlobClientSetImmutabilityPolicyOptions{ImmutabilityPolicyMode: o.Mode}
+	if o.ModifiedAccessConditions != nil {
+		opts.IfUnmodifiedSince = shared.ConvertToGMT(o.ModifiedAccessConditions.IfUnmodifiedSince)
 	}
 
-	return options, modifiedAccessConditions
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -605,15 +741,14 @@ type CopyFromURLOptions struct {
 	CPKScopeInfo *CPKScopeInfo
 }
 
-func (o *CopyFromURLOptions) format() (*generated.BlobClientCopyFromURLOptions, *generated.SourceModifiedAccessConditions, *generated.ModifiedAccessConditions, *generated.LeaseAccessConditions, *generated.CPKScopeInfo) {
+func (o *CopyFromURLOptions) format() *generated.BlobClientCopyFromURLOptions {
 	if o == nil {
-		return nil, nil, nil, nil, nil
+		return nil
 	}
-
-	options := &generated.BlobClientCopyFromURLOptions{
+	opts := &generated.BlobClientCopyFromURLOptions{
 		BlobTagsString:           shared.SerializeBlobTagsToStrPtr(o.BlobTags),
 		CopySourceAuthorization:  o.CopySourceAuthorization,
-		ImmutabilityPolicyExpiry: o.ImmutabilityPolicyExpiry,
+		ImmutabilityPolicyExpiry: shared.ConvertToGMT(o.ImmutabilityPolicyExpiry),
 		ImmutabilityPolicyMode:   o.ImmutabilityPolicyMode,
 		FileRequestIntent:        o.FileRequestIntent,
 		LegalHold:                o.LegalHold,
@@ -621,9 +756,28 @@ func (o *CopyFromURLOptions) format() (*generated.BlobClientCopyFromURLOptions, 
 		SourceContentMD5:         o.SourceContentMD5,
 		Tier:                     o.Tier,
 	}
+	if o.SourceModifiedAccessConditions != nil {
+		opts.SourceIfMatch = o.SourceModifiedAccessConditions.SourceIfMatch
+		opts.SourceIfModifiedSince = shared.ConvertToGMT(o.SourceModifiedAccessConditions.SourceIfModifiedSince)
+		opts.SourceIfNoneMatch = o.SourceModifiedAccessConditions.SourceIfNoneMatch
+		opts.SourceIfUnmodifiedSince = shared.ConvertToGMT(o.SourceModifiedAccessConditions.SourceIfUnmodifiedSince)
+	}
+	if o.BlobAccessConditions != nil {
+		if o.BlobAccessConditions.LeaseAccessConditions != nil {
+			opts.LeaseID = o.BlobAccessConditions.LeaseAccessConditions.LeaseID
+		}
+		if o.BlobAccessConditions.ModifiedAccessConditions != nil {
+			opts.IfMatch = o.BlobAccessConditions.ModifiedAccessConditions.IfMatch
+			opts.IfModifiedSince = shared.ConvertToGMT(o.BlobAccessConditions.ModifiedAccessConditions.IfModifiedSince)
+			opts.IfNoneMatch = o.BlobAccessConditions.ModifiedAccessConditions.IfNoneMatch
+			opts.IfUnmodifiedSince = shared.ConvertToGMT(o.BlobAccessConditions.ModifiedAccessConditions.IfUnmodifiedSince)
+		}
+	}
+	if o.CPKScopeInfo != nil {
+		opts.EncryptionScope = o.CPKScopeInfo.EncryptionScope
+	}
 
-	leaseAccessConditions, modifiedAccessConditions := exported.FormatBlobAccessConditions(o.BlobAccessConditions)
-	return options, o.SourceModifiedAccessConditions, modifiedAccessConditions, leaseAccessConditions, o.CPKScopeInfo
+	return opts
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
